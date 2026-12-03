@@ -7,7 +7,7 @@ One plugin folder serves both ecosystems: the skills, MCP server config and asse
 ```text
 .claude-plugin/marketplace.json            Claude marketplace (this repo)
 .agents/plugins/marketplace.json           Codex marketplace (this repo)
-plugins/inovent-seo-cloud/
+plugins/inovent-ai-seo-cloud/
   .claude-plugin/plugin.json               Claude plugin manifest (+ directory listing fields)
   .codex-plugin/plugin.json                Codex plugin manifest (+ interface listing fields)
   .mcp.json                                Remote MCP server: https://seocloud.inovent.ai/api/mcp
@@ -37,7 +37,7 @@ The canonical skills live in `inovent-ai/inovent-ai-seo` under `.agents/skills` 
 ```bash
 node scripts/sync-skills.mjs ../inovent-ai-seo   # copy skills, regenerate agents/openai.yaml and SOURCE.json
 node scripts/validate.mjs                        # consistency + checksum checks
-claude plugin validate --strict plugins/inovent-seo-cloud
+claude plugin validate --strict plugins/inovent-ai-seo-cloud
 ```
 
 When the skill version changes, bump `version` in both `plugin.json` files and in `.claude-plugin/marketplace.json`. Clients skip updates whose version did not change.

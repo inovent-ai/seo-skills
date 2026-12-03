@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.resolve(process.argv[2] ?? path.join(root, '../inovent-ai-seo'));
 const sourceSkills = path.join(source, '.agents/skills');
-const plugin = path.join(root, 'plugins/inovent-seo-cloud');
+const plugin = path.join(root, 'plugins/inovent-ai-seo-cloud');
 const target = path.join(plugin, 'skills');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const yamlString = (value) => JSON.stringify(value); // JSON strings are valid YAML scalars

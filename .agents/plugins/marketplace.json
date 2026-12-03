@@ -8,7 +8,7 @@
       "name": "inovent-seo-cloud",
       "source": {
         "source": "local",
-        "path": "./plugins/inovent-seo-cloud"
+        "path": "./plugins/inovent-ai-seo-cloud"
       },
       "policy": {
         "installation": "AVAILABLE",

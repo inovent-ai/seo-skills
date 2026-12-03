@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 // Structural checks for the submittable plugin. Run: node scripts/validate.mjs
-// (Also run `claude plugin validate --strict plugins/inovent-seo-cloud` for Anthropic's checks.)
+// (Also run `claude plugin validate --strict plugins/inovent-ai-seo-cloud` for Anthropic's checks.)
 import { createHash } from 'node:crypto';
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const plugin = path.join(root, 'plugins/inovent-seo-cloud');
+const plugin = path.join(root, 'plugins/inovent-ai-seo-cloud');
 const errors = [];
 const fail = (msg) => errors.push(msg);
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const exists = (file) => access(file).then(() => true, () => false);
 
-const claude = await json('plugins/inovent-seo-cloud/.claude-plugin/plugin.json');
-const codex = await json('plugins/inovent-seo-cloud/.codex-plugin/plugin.json');
-const mcp = await json('plugins/inovent-seo-cloud/.mcp.json');
+const claude = await json('plugins/inovent-ai-seo-cloud/.claude-plugin/plugin.json');
+const codex = await json('plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json');
+const mcp = await json('plugins/inovent-ai-seo-cloud/.mcp.json');
 const claudeMarket = await json('.claude-plugin/marketplace.json');
 const codexMarket = await json('.agents/plugins/marketplace.json');
-const source = await json('plugins/inovent-seo-cloud/SOURCE.json');
+const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
 
 if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
 if (claude.version !== codex.version) fail('Claude and Codex plugin versions differ.');
