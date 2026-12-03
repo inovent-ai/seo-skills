@@ -1,0 +1,20 @@
+{
+  "name": "inovent-ai",
+  "interface": {
+    "displayName": "Inovent.Ai"
+  },
+  "plugins": [
+    {
+      "name": "inovent-seo-cloud",
+      "source": {
+        "source": "local",
+        "path": "./plugins/inovent-seo-cloud"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

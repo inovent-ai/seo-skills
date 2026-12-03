@@ -1,0 +1,21 @@
+{
+  "name": "inovent-ai",
+  "owner": {
+    "name": "Inovent.Ai LLC",
+    "url": "https://inovent.ai"
+  },
+  "metadata": {
+    "description": "Official Inovent.Ai plugins for Claude.",
+    "version": "1.0.1"
+  },
+  "plugins": [
+    {
+      "name": "inovent-seo-cloud",
+      "source": "./plugins/inovent-seo-cloud",
+      "description": "Evidence-grounded SEO workflows for Inovent.Ai SEO Cloud through its MCP server.",
+      "version": "1.0.1",
+      "category": "productivity",
+      "homepage": "https://seo.inovent.ai"
+    }
+  ]
+}

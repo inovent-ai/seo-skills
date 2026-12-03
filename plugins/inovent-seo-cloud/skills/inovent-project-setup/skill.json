@@ -1,0 +1,61 @@
+{
+  "name": "inovent-project-setup",
+  "version": "1.0.1",
+  "description": "Set up a project for evidence-based SEO work.",
+  "triggers": [
+    "set up SEO for this project",
+    "review project readiness"
+  ],
+  "prerequisites": [
+    "The user has selected or can identify a project."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "read_business_context",
+    "update_business_context",
+    "get_site_overview",
+    "get_keywords",
+    "get_competitors"
+  ],
+  "novaTools": [
+    "get_site_overview",
+    "get_keywords",
+    "get_competitors"
+  ],
+  "boundaries": [
+    "Never infer market, language, or business facts from a domain alone.",
+    "Ask the user to resolve missing or conflicting project context."
+  ],
+  "costs": "Read project context only during preflight. Confirm business-context changes with the user. Do not start crawls or paid research unless explicitly requested and admitted by the server.",
+  "evidence": "Label each source and observation date; distinguish missing data from a measured zero.",
+  "recovery": "If access or integrations are unavailable, state the missing prerequisite and continue only with available sources. On version conflicts or timeouts, reload context before retrying; checkpoint blockers in the durable plan.",
+  "output": "Return a readiness checklist with confirmed facts, source authority and revision, gaps, confirmed changes, and user decisions needed.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Prepare project settings from available records"
+    },
+    {
+      "name": "missing context",
+      "input": "No market or locale is recorded"
+    },
+    {
+      "name": "ambiguous project",
+      "input": "Two projects match the user's description"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  },
+  "unavailableNovaTools": [],
+  "novaInstructions": "Use get_site_overview to inspect available project context, get_keywords for saved keyword evidence, and get_competitors for configured competitor domains. Report missing prerequisites as a checklist for the user. Do not create or change project settings, integrations, competitors, or plans from this read-only Nova workflow."
+}

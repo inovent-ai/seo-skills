@@ -1,0 +1,62 @@
+{
+  "name": "inovent-competitor-analysis",
+  "version": "1.0.1",
+  "description": "Summarize saved competitor evidence or run a user-authorized comparison.",
+  "triggers": [
+    "analyze my competitors",
+    "compare our SEO with competitors"
+  ],
+  "prerequisites": [
+    "A project is selected and competitor domains are configured."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "get_quota",
+    "run_competitor_analysis",
+    "get_competitors",
+    "get_competitor_analysis"
+  ],
+  "boundaries": [
+    "Do not infer competitors from a domain without user confirmation.",
+    "Do not present unavailable or capped competitor data as exhaustive."
+  ],
+  "costs": "Fresh competitor research may use provider budget and keyword credits for gap analysis. Quota snapshots are non-reserving; no numeric price is asserted. Require explicit authorization and server admission.",
+  "evidence": "Identify configured competitors, returned coverage, source freshness and missing comparisons.",
+  "recovery": "If no competitors or analysis is saved, ask for confirmed domains or report setup as required. On timeout recover the same plan action/job before retrying and checkpoint blockers.",
+  "output": "Provide a concise comparison with confirmed domains, source dates, job/result IDs, and coverage limitations for each observation.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Summarize saved competitor gap results"
+    },
+    {
+      "name": "no competitors",
+      "input": "No competitor domains configured"
+    },
+    {
+      "name": "capped result",
+      "input": "Analysis returns partial ranked data"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  },
+  "novaTools": [
+    "get_competitors",
+    "get_competitor_analysis"
+  ],
+  "unavailableNovaTools": [],
+  "novaInstructions": "Use only this conversation’s saved project evidence. Call get_competitors to confirm configured domains, then get_competitor_analysis for saved gap and coverage evidence. Report returned sources, freshness, and missing or capped coverage. Do not discover new competitors, fetch pages, or write changes. If a capability is unavailable, explain the gap and stop."
+}

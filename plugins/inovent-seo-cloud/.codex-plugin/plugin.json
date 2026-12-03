@@ -1,0 +1,35 @@
+{
+  "name": "inovent-seo-cloud",
+  "version": "1.0.1",
+  "description": "Evidence-grounded SEO workflows for Inovent.Ai SEO Cloud through its MCP server.",
+  "author": {
+    "name": "Inovent.Ai LLC",
+    "url": "https://inovent.ai"
+  },
+  "homepage": "https://seo.inovent.ai",
+  "repository": "https://github.com/inovent-ai/seo-skills",
+  "license": "Proprietary",
+  "keywords": ["seo", "keyword-research", "technical-seo", "content", "competitor-analysis", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Inovent.Ai SEO Cloud",
+    "shortDescription": "Audit, research and plan SEO from your SEO Cloud projects.",
+    "longDescription": "Connects Codex to Inovent.Ai SEO Cloud. Review technical audits, research and cluster keywords, compare competitors, draft content from approved briefs and prepare evidence-grounded reports. Every workflow reads your saved project evidence first, records its work on the project's durable agent plan, and asks before starting any metered research or generation.",
+    "developerName": "Inovent.Ai LLC",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://seo.inovent.ai",
+    "privacyPolicyURL": "https://seo.inovent.ai/privacy",
+    "termsOfServiceURL": "https://seo.inovent.ai/terms",
+    "defaultPrompt": [
+      "List my SEO Cloud projects and summarize the latest technical audit for the one I choose.",
+      "Find keyword gaps between my site and its confirmed competitors.",
+      "Prepare an SEO report for last month from my project's saved evidence."
+    ],
+    "brandColor": "#1D4ED8",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "screenshots": []
+  }
+}
