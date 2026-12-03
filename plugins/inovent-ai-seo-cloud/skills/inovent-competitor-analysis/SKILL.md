@@ -1,6 +1,6 @@
 ---
 name: inovent-competitor-analysis
-description: Summarize saved competitor evidence or run a user-authorized comparison.
+description: Compare an Inovent.Ai SEO Cloud project with its confirmed competitors using saved analysis, or run competitor discovery, ranked-keyword or keyword-gap analysis on request. Use when asked how the site stacks up against competitors or which keywords competitors win.
 ---
 
 # Competitor analysis

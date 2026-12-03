@@ -1,6 +1,6 @@
 ---
 name: inovent-project-setup
-description: Set up a project for evidence-based SEO work.
+description: Review and configure an Inovent.Ai SEO Cloud website project, including business context, site overview, saved keywords and competitors, and apply only confirmed changes. Use when setting up a new project, onboarding a site, or checking what a project knows about the business.
 ---
 
 # Project setup

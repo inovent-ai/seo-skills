@@ -1,6 +1,6 @@
 ---
 name: inovent-keyword-research
-description: Analyze the project's saved keyword evidence and identify research gaps.
+description: Analyze saved keyword evidence in Inovent.Ai SEO Cloud to rank opportunities and gaps, and run metered keyword research only when the user authorizes it. Use when asked what keywords to target, for search volume or difficulty, or to find keyword opportunities.
 ---
 
 # Keyword research

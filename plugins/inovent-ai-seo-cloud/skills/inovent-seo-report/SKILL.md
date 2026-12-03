@@ -1,6 +1,6 @@
 ---
 name: inovent-seo-report
-description: Prepare an evidence-grounded SEO report from retained project data.
+description: Prepare an evidence-grounded SEO report from saved Inovent.Ai SEO Cloud data (audits, keywords, Search Console, Analytics and backlinks), with source windows and freshness, and optionally save a report artifact. Use when asked for an SEO report, monthly summary or performance update.
 ---
 
 # SEO report

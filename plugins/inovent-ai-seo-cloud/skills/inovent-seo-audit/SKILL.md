@@ -1,6 +1,6 @@
 ---
 name: inovent-seo-audit
-description: Review retained technical SEO audit evidence for a project.
+description: Summarize a saved technical SEO audit in Inovent.Ai SEO Cloud with crawl coverage, prioritized findings and affected URLs, compare two audits, or start a fresh audit on request. Use when asked about technical SEO issues, site health, crawl errors or audit results.
 ---
 
 # SEO audit

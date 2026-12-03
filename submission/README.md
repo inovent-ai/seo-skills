@@ -75,4 +75,3 @@ Reuse the connector fields from section 2. OpenAI review additionally checks:
 ## Known open decisions
 
 - **Repository license.** `LICENSE` is the Unlicense (public domain), but every skill's `provenance.license` is `Proprietary` and the plugin manifests say `Proprietary`. Decide which applies before the repo is public. The directory will read `LICENSE`.
-- **Skill descriptions.** The `description` lines are short (for example "Review retained technical SEO audit evidence for a project."). Agents use them to decide when to load a skill, so richer trigger wording would improve activation. Change them in `inovent-ai-seo/.agents/skills` (SKILL.md and skill.json must match) and re-sync.
