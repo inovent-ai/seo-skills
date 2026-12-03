@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// Structural checks for the submittable plugin. Run: node scripts/validate.mjs
+// (Also run `claude plugin validate --strict plugins/inovent-ai-seo-cloud` for Anthropic's checks.)
+import { createHash } from 'node:crypto';
+import { access, readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const plugin = path.join(root, 'plugins/inovent-ai-seo-cloud');
+const errors = [];
+const fail = (msg) => errors.push(msg);
+const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+const exists = (file) => access(file).then(() => true, () => false);
+
+const claude = await json('plugins/inovent-ai-seo-cloud/.claude-plugin/plugin.json');
+const codex = await json('plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json');
+const mcp = await json('plugins/inovent-ai-seo-cloud/.mcp.json');
+const claudeMarket = await json('.claude-plugin/marketplace.json');
+const codexMarket = await json('.agents/plugins/marketplace.json');
+const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
+
+if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
+if (claude.version !== codex.version) fail('Claude and Codex plugin versions differ.');
+for (const market of [claudeMarket, codexMarket]) {
+  const entry = market.plugins.find((p) => p.name === claude.name);
+  if (!entry) fail(`Marketplace ${market.name} does not list ${claude.name}.`);
+}
+const claudeEntry = claudeMarket.plugins.find((p) => p.name === claude.name);
+if (claudeEntry && claudeEntry.version !== claude.version) fail('Claude marketplace version differs from plugin.json.');
+const server = mcp.mcpServers?.['inovent-seo-cloud'];
+if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-seo-cloud server.');
+for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
+  if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
+}
+for (const url of [claude.privacyPolicyUrl, claude.termsOfServiceUrl, codex.interface?.privacyPolicyURL, codex.interface?.termsOfServiceURL]) {
+  if (!url?.startsWith('https://')) fail(`Policy URL must be https: ${url}`);
+}
+
+const skillDir = path.join(plugin, 'skills');
+const skills = (await readdir(skillDir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+if (skills.length !== source.skills.length) fail('Skill count differs from SOURCE.json; run scripts/sync-skills.mjs.');
+for (const name of skills) {
+  const dir = path.join(skillDir, name);
+  const md = await readFile(path.join(dir, 'SKILL.md'));
+  const meta = JSON.parse(await readFile(path.join(dir, 'skill.json'), 'utf8'));
+  const front = md.toString('utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+  const field = (k) => front.match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1]?.trim();
+  if (field('name') !== name || meta.name !== name) fail(`${name}: name mismatch between folder, SKILL.md and skill.json.`);
+  if (field('description') !== meta.description) fail(`${name}: description mismatch between SKILL.md and skill.json.`);
+  if (meta.version !== claude.version) fail(`${name}: skill version ${meta.version} differs from plugin version ${claude.version}.`);
+  if (!(await exists(path.join(dir, 'agents/openai.yaml')))) fail(`${name}: missing agents/openai.yaml (run scripts/sync-skills.mjs).`);
+  const recorded = source.skills.find((s) => s.name === name);
+  const hash = createHash('sha256').update(md).digest('hex');
+  if (!recorded || recorded.files['SKILL.md'] !== hash) fail(`${name}: SKILL.md differs from the synced source; edit skills in inovent-ai-seo/.agents/skills and re-sync.`);
+}
+
+if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join('\n')); process.exit(1); }
+console.log(`✓ ${skills.length} skills, Claude + Codex manifests and marketplaces are consistent (v${claude.version}).`);

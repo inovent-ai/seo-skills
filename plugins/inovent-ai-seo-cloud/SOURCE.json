@@ -1,0 +1,63 @@
+{
+  "repository": "inovent-ai/inovent-ai-seo",
+  "path": ".agents/skills",
+  "revision": "3e175a6cc26990823aa8b0c37450429afb430e1f",
+  "skills": [
+    {
+      "name": "inovent-competitor-analysis",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "5c82789669416fbc24dfab973b09ba0a3d53be0bf692c8d42c981b75fa67530e",
+        "skill.json": "9124f109d9432bed720c2d5e88b25ecfccbb7eb5b69596c9b3beb5ab46e793dc"
+      }
+    },
+    {
+      "name": "inovent-content-draft",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "b1010d56d98a660129156045510d680050407260e912a38945c6ef918b58d3f1",
+        "skill.json": "d7a98dd4fefe964e825669d9af92c17809212abdeaf89ad2cc0f227e0c3fc16b"
+      }
+    },
+    {
+      "name": "inovent-keyword-clustering",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "8b7701b46e641bf430904c61b3bf2d276d6dfe78dc2e15f1f3e08ae0e8d599fe",
+        "skill.json": "750439d7dc9e5ed12abb630d1a51b9247d03025b6383ebc7b002896a7966647f"
+      }
+    },
+    {
+      "name": "inovent-keyword-research",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "e21fdc690eda4e0c1ed212767dc921720205f9aa555dab3baffa863b4a691cbe",
+        "skill.json": "e0367d3892aebe8f053470924840281293aebc811322f521687d4b3f9b1d841f"
+      }
+    },
+    {
+      "name": "inovent-project-setup",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "f904e702ef63de45dced4850d5a132a9da53d0bd97f92050cef57a8311fa606e",
+        "skill.json": "6e88dadc2f7d45213294ea64d5de97830fe1a8f4f84f622b229315c5775241fe"
+      }
+    },
+    {
+      "name": "inovent-seo-audit",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "93da82b072c84ebb9468397577ad022ff88f93248631a75fd13849c6e1010447",
+        "skill.json": "1020beb08c19db0be0c427d59bd7455e2f5721179a8738db008946cb96148808"
+      }
+    },
+    {
+      "name": "inovent-seo-report",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "4193e13f57c7d0f821ba5f87ade4b4ddf227bd008fe21e4f3917825091712d80",
+        "skill.json": "16f7994737cfd1666beaa439a14b4e271aa5e899fee6f9a249a57c8558bc483b"
+      }
+    }
+  ]
+}
