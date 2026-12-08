@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Inovent.AI plugins for Claude.",
-    "version": "1.0.2"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "inovent-ai-seo-cloud",
       "source": "./plugins/inovent-ai-seo-cloud",
       "description": "Evidence-grounded SEO workflows for Inovent.AI SEO Cloud through its MCP server.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "category": "productivity",
       "homepage": "https://seo.inovent.ai"
     }

@@ -1,6 +1,6 @@
 {
   "name": "ai-visibility",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Review saved AI Visibility results in Inovent.AI SEO Cloud (how often AI engines mention or cite the brand for monitored prompts), manage monitoring prompts, and start a metered snapshot run or retry failed answers on request. Use when asked about AI search visibility, brand mentions or citations in ChatGPT, Perplexity, Gemini, Claude or Grok answers.",
   "triggers": [
     "review my AI visibility",
