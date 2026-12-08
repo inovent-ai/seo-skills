@@ -12,6 +12,14 @@
       }
     },
     {
+      "name": "backlinks",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "fddfabafc7acb6224b3651826e9d487d8a8a959ed43b6060412114b53aa708ec",
+        "skill.json": "298dbd2111b0bf18e9fd94be2e5a223e58578592b758fa62931e56add793bfb7"
+      }
+    },
+    {
       "name": "competitor-analysis",
       "version": "1.0.2",
       "files": {
