@@ -6,15 +6,15 @@ Evidence-grounded SEO workflows for [Inovent.Ai SEO Cloud](https://seo.inovent.a
 
 | Skill | What it does |
 |---|---|
-| `inovent-project-setup` | Reviews a website project's business context, site overview, keywords and competitors, and proposes confirmed setup changes. |
-| `inovent-seo-audit` | Summarizes a saved technical audit (or starts one on request) with coverage limits and prioritized findings. |
-| `inovent-keyword-research` | Analyzes saved keyword evidence, identifies gaps, and runs bounded keyword research when you authorize it. |
-| `inovent-keyword-clustering` | Reviews saved topic clusters and runs a cluster proposal from selected keywords. |
-| `inovent-competitor-analysis` | Compares your project with confirmed competitors from saved or newly requested analysis. |
-| `inovent-content-draft` | Turns an approved brief into an internal article draft and reports evidence and validation status. Never publishes. |
-| `inovent-seo-report` | Prepares a report from retained project evidence, with source windows and freshness. |
-| `inovent-ai-visibility` | Reviews AI Visibility trends, answers and citations; starts a metered snapshot or retries failed answers on request. |
-| `inovent-local-seo` | Reviews local profile, citations, geo-grid rankings and Google Business Profile data; runs a geo-grid scan on request. |
+| `project-setup` | Reviews a website project's business context, site overview, keywords and competitors, and proposes confirmed setup changes. |
+| `seo-audit` | Summarizes a saved technical audit (or starts one on request) with coverage limits and prioritized findings. |
+| `keyword-research` | Analyzes saved keyword evidence, identifies gaps, and runs bounded keyword research when you authorize it. |
+| `keyword-clustering` | Reviews saved topic clusters and runs a cluster proposal from selected keywords. |
+| `competitor-analysis` | Compares your project with confirmed competitors from saved or newly requested analysis. |
+| `content-draft` | Turns an approved brief into an internal article draft and reports evidence and validation status. Never publishes. |
+| `seo-report` | Prepares a report from retained project evidence, with source windows and freshness. |
+| `ai-visibility` | Reviews AI Visibility trends, answers and citations; starts a metered snapshot or retries failed answers on request. |
+| `local-seo` | Reviews local profile, citations, geo-grid rankings and Google Business Profile data; runs a geo-grid scan on request. |
 
 MCP server: `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP, OAuth).
 

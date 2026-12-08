@@ -1,5 +1,5 @@
 ---
-name: inovent-content-draft
+name: content-draft
 description: Turn an approved content brief into an internal article draft in Inovent.Ai SEO Cloud and report its evidence, citations and validation status, without publishing. Use when asked to write, generate or review an article draft from a brief.
 ---
 

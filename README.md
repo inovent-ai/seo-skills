@@ -16,15 +16,15 @@ The plugin ships nine skills. Each one reads saved project evidence first, asks 
 
 | Skill | Operations | Metered? |
 |---|---|---|
-| `inovent-project-setup` | Review a project's business context, site overview, saved keywords and competitors; apply confirmed setup changes. | No (reads); changes need confirmation |
-| `inovent-seo-audit` | Summarize a saved technical audit (coverage, prioritized findings, affected URLs), compare two audits, or start a fresh audit on request. | New audits only |
-| `inovent-keyword-research` | Rank keyword opportunities and gaps from saved evidence; run bounded keyword research when authorized. | New research only |
-| `inovent-keyword-clustering` | Review saved topic clusters, run a cluster proposal from selected keywords, optionally apply groups or generate briefs. | Proposals / briefs |
-| `inovent-competitor-analysis` | Compare a project with confirmed competitors; run competitor discovery, ranked-keyword or keyword-gap analysis on request. | New analysis only |
-| `inovent-content-draft` | Turn an approved brief into an internal article draft and report evidence, citations and validation status. Never publishes. | Yes |
-| `inovent-seo-report` | Build an evidence-grounded report (audits, keywords, Search Console, Analytics, backlinks) with source windows and freshness; optionally save a report artifact. | No |
-| `inovent-ai-visibility` | Review AI Visibility trends, answers and citations across AI engines; manage monitoring prompts; start a snapshot run or retry failed answers on request. | New runs and retries |
-| `inovent-local-seo` | Review local business profile, citations, geo-grid rankings and connected Google Business Profile data; run a geo-grid scan on request. | New scans and Places lookups |
+| `project-setup` | Review a project's business context, site overview, saved keywords and competitors; apply confirmed setup changes. | No (reads); changes need confirmation |
+| `seo-audit` | Summarize a saved technical audit (coverage, prioritized findings, affected URLs), compare two audits, or start a fresh audit on request. | New audits only |
+| `keyword-research` | Rank keyword opportunities and gaps from saved evidence; run bounded keyword research when authorized. | New research only |
+| `keyword-clustering` | Review saved topic clusters, run a cluster proposal from selected keywords, optionally apply groups or generate briefs. | Proposals / briefs |
+| `competitor-analysis` | Compare a project with confirmed competitors; run competitor discovery, ranked-keyword or keyword-gap analysis on request. | New analysis only |
+| `content-draft` | Turn an approved brief into an internal article draft and report evidence, citations and validation status. Never publishes. | Yes |
+| `seo-report` | Build an evidence-grounded report (audits, keywords, Search Console, Analytics, backlinks) with source windows and freshness; optionally save a report artifact. | No |
+| `ai-visibility` | Review AI Visibility trends, answers and citations across AI engines; manage monitoring prompts; start a snapshot run or retry failed answers on request. | New runs and retries |
+| `local-seo` | Review local business profile, citations, geo-grid rankings and connected Google Business Profile data; run a geo-grid scan on request. | New scans and Places lookups |
 
 Example prompt: *"List my SEO Cloud projects, then summarize the latest technical audit for the one I choose."*
 
@@ -58,7 +58,7 @@ The plugin has no backend of its own. Your agent talks directly to the SEO Cloud
 
 - **Account and authorization:** OAuth sign-in with the `openid`, `user:org:read` and `seo:read` scopes (plus `seo:write` for changes), including your chosen tenant. Access is limited to the projects your role allows.
 - **Project identifiers and parameters:** the project ID you select and the arguments for each operation, such as keywords, competitor domains, audit or brief IDs, and reporting windows.
-- **Business and site details you confirm:** business context and setup changes you approve through `inovent-project-setup`.
+- **Business and site details you confirm:** business context and setup changes you approve through `project-setup`.
 - **Content you ask the agent to create or edit:** briefs, cluster groupings and article drafts.
 - **Results returned to your agent:** saved evidence from your project (audits, keywords, clusters, competitor analysis, Search Console / Analytics data and backlinks), which your agent then sees in the conversation.
 
@@ -81,7 +81,7 @@ Codex: `codex plugin marketplace add inovent-ai/seo-skills`, then install **Inov
 
 The canonical skills live in `inovent-ai/inovent-ai-seo` under `.agents/skills` (validated there against the MCP tool registry). Never edit them here.
 
-> **Note:** `inovent-ai-visibility` and `inovent-local-seo` were added in this repo first. `scripts/sync-skills.mjs` deletes and re-copies the whole `skills/` folder, so port both skills to `inovent-ai-seo/.agents/skills` before the next sync, or they will be removed.
+> **Note:** `ai-visibility` and `local-seo` were added in this repo first. `scripts/sync-skills.mjs` deletes and re-copies the whole `skills/` folder, so port both skills to `inovent-ai-seo/.agents/skills` before the next sync, or they will be removed.
 
 ```bash
 node scripts/sync-skills.mjs ../inovent-ai-seo   # copy skills, regenerate agents/openai.yaml and SOURCE.json

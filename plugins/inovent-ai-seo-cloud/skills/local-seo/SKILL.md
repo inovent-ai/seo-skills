@@ -1,5 +1,5 @@
 ---
-name: inovent-local-seo
+name: local-seo
 description: Review local SEO evidence in Inovent.Ai SEO Cloud (business profile, local strength, citations, geo-grid rankings and connected Google Business Profile data), and run a metered geo-grid scan on request. Use when asked about local rankings, map pack visibility, citations, Google Business Profile reviews or performance.
 ---
 
