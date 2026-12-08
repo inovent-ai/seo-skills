@@ -50,6 +50,18 @@ submission/                                What to paste into each submission po
 scripts/                                   sync, validate and audit tooling
 ```
 
+## Data sent to Inovent.Ai SEO Cloud
+
+The plugin has no backend of its own. Your agent talks directly to the SEO Cloud MCP server over HTTPS, and only the data needed for the operation you request is exchanged:
+
+- **Account and authorization:** OAuth sign-in with the `openid`, `user:org:read` and `seo:read` scopes (plus `seo:write` for changes), including your chosen tenant. Access is limited to the projects your role allows.
+- **Project identifiers and parameters:** the project ID you select and the arguments for each operation, such as keywords, competitor domains, audit or brief IDs, and reporting windows.
+- **Business and site details you confirm:** business context and setup changes you approve through `inovent-project-setup`.
+- **Content you ask the agent to create or edit:** briefs, cluster groupings and article drafts.
+- **Results returned to your agent:** saved evidence from your project (audits, keywords, clusters, competitor analysis, Search Console / Analytics data and backlinks), which your agent then sees in the conversation.
+
+Reading saved evidence never starts crawls, syncs or provider queries. For how Inovent.Ai handles, stores and retains this data, see the [privacy policy](https://seo.inovent.ai/privacy) and [terms of service](https://seo.inovent.ai/terms).
+
 ## Install
 
 Requires an Inovent.Ai SEO Cloud account on a paid plan or free trial ([start here](https://seocloud.inovent.ai/start)); sign in when your client prompts for the SEO Cloud connection.
