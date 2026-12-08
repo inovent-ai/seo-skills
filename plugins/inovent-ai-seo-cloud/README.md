@@ -29,7 +29,7 @@ Install in Claude Code:
 
 ```text
 /plugin marketplace add inovent-ai/seo-skills
-/plugin install inovent-seo-cloud@inovent-ai
+/plugin install inovent-ai-seo-cloud@inovent-ai
 ```
 
 Install in Codex: add this repository as a plugin marketplace (`codex plugin marketplace add inovent-ai/seo-skills`), then install **Inovent.AI SEO Cloud** from `/plugins`.

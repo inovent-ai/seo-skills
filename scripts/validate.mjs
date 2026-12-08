@@ -28,8 +28,8 @@ for (const market of [claudeMarket, codexMarket]) {
 }
 const claudeEntry = claudeMarket.plugins.find((p) => p.name === claude.name);
 if (claudeEntry && claudeEntry.version !== claude.version) fail('Claude marketplace version differs from plugin.json.');
-const server = mcp.mcpServers?.['inovent-seo-cloud'];
-if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-seo-cloud server.');
+const server = mcp.mcpServers?.['inovent-ai-seo-cloud'];
+if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-ai-seo-cloud server.');
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
 }

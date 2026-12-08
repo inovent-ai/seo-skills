@@ -53,7 +53,7 @@ for (const upstreamName of names) {
     'dependencies:',
     '  tools:',
     '    - type: "mcp"',
-    '      value: "inovent-seo-cloud"',
+    '      value: "inovent-ai-seo-cloud"',
     '      description: "Inovent.AI SEO Cloud MCP server"',
     '      transport: "streamable_http"',
     '      url: "https://seocloud.inovent.ai/api/mcp"',

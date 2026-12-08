@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "inovent-seo-cloud",
+      "name": "inovent-ai-seo-cloud",
       "source": {
         "source": "local",
         "path": "./plugins/inovent-ai-seo-cloud"

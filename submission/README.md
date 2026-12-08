@@ -24,7 +24,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 
 ## 1. Claude plugin listing
 
-- Name (permanent): `inovent-seo-cloud`. Display name: **Inovent.AI SEO Cloud**
+- Name (permanent): `inovent-ai-seo-cloud`. Display name: **Inovent.AI SEO Cloud**
 - GitHub repository: `inovent-ai/seo-skills`, plugin path `plugins/inovent-ai-seo-cloud`
 - Requires a paid claude.ai plan. On Team/Enterprise an Owner submits, or grants the *Directory* permission.
 - Listing fields are already in `.claude-plugin/plugin.json`: `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`.
