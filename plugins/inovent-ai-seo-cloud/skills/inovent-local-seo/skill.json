@@ -1,0 +1,70 @@
+{
+  "name": "inovent-local-seo",
+  "version": "1.0.2",
+  "description": "Review local SEO evidence in Inovent.Ai SEO Cloud (business profile, local strength, citations, geo-grid rankings and connected Google Business Profile data), and run a metered geo-grid scan on request. Use when asked about local rankings, map pack visibility, citations, Google Business Profile reviews or performance.",
+  "triggers": [
+    "review my local SEO",
+    "run a local rank grid"
+  ],
+  "prerequisites": [
+    "A WEB project with a saved local business profile is selected."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "get_local_seo_strength",
+    "get_local_business_profile",
+    "save_local_business_profile",
+    "get_local_rank_profile",
+    "save_local_rank_profile",
+    "list_watched_local_profiles",
+    "list_geo_grids",
+    "get_geo_grid",
+    "preview_geo_grid_v2",
+    "run_local_geo_grid_v2",
+    "list_local_citations",
+    "get_local_citation_health",
+    "search_local_places",
+    "get_local_gbp_profile",
+    "get_local_gbp_reviews",
+    "get_local_gbp_posts",
+    "get_local_gbp_performance",
+    "get_local_gbp_search_keywords"
+  ],
+  "boundaries": [
+    "Do not run a geo-grid scan or Places lookup unless the user explicitly asks.",
+    "Do not create GBP posts, reply to reviews or persist review text."
+  ],
+  "costs": "Evidence reads are read-only. Geo-grid scans and Places lookups are metered against server-enforced quota; the preview reads quota without dispatching work and no numeric cost is inferred. Require an explicit request and server admission.",
+  "evidence": "Name profiles, grid runs, GBP account/location and date windows, freshness and coverage limitations.",
+  "recovery": "On timeout recover the same plan action and run before retrying; never start a replacement scan. Checkpoint run IDs and limits.",
+  "output": "Return profile completeness, citation health, ranking coverage by area, GBP evidence with windows, limitations and next step.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Summarize local visibility from saved evidence"
+    },
+    {
+      "name": "no profile",
+      "input": "No business profile is saved"
+    },
+    {
+      "name": "unfinished grid",
+      "input": "A geo-grid run has pending nodes"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  }
+}

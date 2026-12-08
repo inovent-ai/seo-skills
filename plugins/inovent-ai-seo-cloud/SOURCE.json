@@ -4,6 +4,14 @@
   "revision": "3e175a6cc26990823aa8b0c37450429afb430e1f",
   "skills": [
     {
+      "name": "inovent-ai-visibility",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "3c651b10bb00e0695607d5fb67fd913f08d5c3879c54de3469ec29451cd37372",
+        "skill.json": "10cdf0d34a01f322e70b7a6ae2bc08790d8fe06811dc98ef21dff0ef09719360"
+      }
+    },
+    {
       "name": "inovent-competitor-analysis",
       "version": "1.0.2",
       "files": {
@@ -33,6 +41,14 @@
       "files": {
         "SKILL.md": "e21fdc690eda4e0c1ed212767dc921720205f9aa555dab3baffa863b4a691cbe",
         "skill.json": "e0367d3892aebe8f053470924840281293aebc811322f521687d4b3f9b1d841f"
+      }
+    },
+    {
+      "name": "inovent-local-seo",
+      "version": "1.0.2",
+      "files": {
+        "SKILL.md": "9b72efba662f96d27d8edbe591b726d4cf1bb8441996bcaa9ccc7d54a18d75ad",
+        "skill.json": "1bf960b5b7e7966e254e461901f7d715d7944c11e1176b462423e330d96a43cd"
       }
     },
     {

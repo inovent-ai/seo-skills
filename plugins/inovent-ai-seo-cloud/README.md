@@ -1,6 +1,6 @@
 # Inovent.Ai SEO Cloud
 
-Evidence-grounded SEO workflows for [Inovent.Ai SEO Cloud](https://seo.inovent.ai), packaged for Claude and Codex. The plugin connects your agent to the SEO Cloud MCP server and adds seven skills that read your saved project evidence first, record their work on the project's durable **Agent plan**, and ask before starting any metered research, crawl or generation.
+Evidence-grounded SEO workflows for [Inovent.Ai SEO Cloud](https://seo.inovent.ai), packaged for Claude and Codex. The plugin connects your agent to the SEO Cloud MCP server and adds nine skills that read your saved project evidence first, record their work on the project's durable **Agent plan**, and ask before starting any metered research, crawl or generation.
 
 ## What it includes
 
@@ -13,6 +13,8 @@ Evidence-grounded SEO workflows for [Inovent.Ai SEO Cloud](https://seo.inovent.a
 | `inovent-competitor-analysis` | Compares your project with confirmed competitors from saved or newly requested analysis. |
 | `inovent-content-draft` | Turns an approved brief into an internal article draft and reports evidence and validation status. Never publishes. |
 | `inovent-seo-report` | Prepares a report from retained project evidence, with source windows and freshness. |
+| `inovent-ai-visibility` | Reviews AI Visibility trends, answers and citations; starts a metered snapshot or retries failed answers on request. |
+| `inovent-local-seo` | Reviews local profile, citations, geo-grid rankings and Google Business Profile data; runs a geo-grid scan on request. |
 
 MCP server: `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP, OAuth).
 
