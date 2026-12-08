@@ -1,6 +1,6 @@
-# Inovent.Ai SEO Cloud
+# Inovent.AI SEO Cloud
 
-Evidence-grounded SEO workflows for [Inovent.Ai SEO Cloud](https://seo.inovent.ai), packaged for Claude and Codex. The plugin connects your agent to the SEO Cloud MCP server and adds ten skills that read your saved project evidence first, record their work on the project's durable **Agent plan**, and ask before starting any metered research, crawl or generation.
+Evidence-grounded SEO workflows for [Inovent.AI SEO Cloud](https://seo.inovent.ai), packaged for Claude and Codex. The plugin connects your agent to the SEO Cloud MCP server and adds ten skills that read your saved project evidence first, record their work on the project's durable **Agent plan**, and ask before starting any metered research, crawl or generation.
 
 ## What it includes
 
@@ -21,7 +21,7 @@ MCP server: `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP, OAuth).
 
 ## Setup
 
-1. You need an Inovent.Ai SEO Cloud account ([start a free trial](https://seocloud.inovent.ai/start)).
+1. You need an Inovent.AI SEO Cloud account ([start a free trial](https://seocloud.inovent.ai/start)).
 2. Install the plugin, then sign in when your client prompts for the SEO Cloud connection and choose your tenant during consent.
 3. Read access uses the `openid`, `user:org:read` and `seo:read` scopes. Changes and metered operations also require `seo:write` and a project role that permits them.
 
@@ -32,7 +32,7 @@ Install in Claude Code:
 /plugin install inovent-seo-cloud@inovent-ai
 ```
 
-Install in Codex: add this repository as a plugin marketplace (`codex plugin marketplace add inovent-ai/seo-skills`), then install **Inovent.Ai SEO Cloud** from `/plugins`.
+Install in Codex: add this repository as a plugin marketplace (`codex plugin marketplace add inovent-ai/seo-skills`), then install **Inovent.AI SEO Cloud** from `/plugins`.
 
 Try: *"List my SEO Cloud projects, then summarize the latest technical audit for the one I choose."*
 

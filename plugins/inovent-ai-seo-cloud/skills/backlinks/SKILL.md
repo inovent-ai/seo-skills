@@ -1,6 +1,6 @@
 ---
 name: backlinks
-description: Review saved backlink evidence in Inovent.Ai SEO Cloud (backlink profile, referring domains, sync history), find competitor link-gap opportunities, and start a metered backlink sync, gap discovery or prospect verification on request. Use when asked about backlinks, referring domains, link gaps, link building prospects or link quality.
+description: Review saved backlink evidence in Inovent.AI SEO Cloud (backlink profile, referring domains, sync history), find competitor link-gap opportunities, and start a metered backlink sync, gap discovery or prospect verification on request. Use when asked about backlinks, referring domains, link gaps, link building prospects or link quality.
 ---
 
 # Backlinks

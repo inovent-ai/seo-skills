@@ -1,6 +1,6 @@
 ---
 name: ai-visibility
-description: Review saved AI Visibility results in Inovent.Ai SEO Cloud (how often AI engines mention or cite the brand for monitored prompts), manage monitoring prompts, and start a metered snapshot run or retry failed answers on request. Use when asked about AI search visibility, brand mentions or citations in ChatGPT, Perplexity, Gemini, Claude or Grok answers.
+description: Review saved AI Visibility results in Inovent.AI SEO Cloud (how often AI engines mention or cite the brand for monitored prompts), manage monitoring prompts, and start a metered snapshot run or retry failed answers on request. Use when asked about AI search visibility, brand mentions or citations in ChatGPT, Perplexity, Gemini, Claude or Grok answers.
 ---
 
 # AI visibility

@@ -1,14 +1,14 @@
-# Inovent.Ai SEO skills
+# Inovent.AI SEO skills
 
-Submittable artifacts for **Inovent.Ai SEO Cloud** on Claude (Anthropic) and Codex / ChatGPT (OpenAI).
+Submittable artifacts for **Inovent.AI SEO Cloud** on Claude (Anthropic) and Codex / ChatGPT (OpenAI).
 
 One plugin folder serves both ecosystems: the skills, MCP server config and assets are shared, and each platform reads its own manifest.
 
-## About Inovent.Ai SEO Cloud
+## About Inovent.AI SEO Cloud
 
-[Inovent.Ai SEO Cloud](https://seo.inovent.ai) is a cloud SEO platform for website projects. It stores your business context, keywords, topic clusters, competitors, technical audits, Search Console / Analytics data and backlinks as saved project evidence, and records agent work on a durable **Agent plan** that humans can review. This plugin connects Claude and Codex to SEO Cloud through its remote MCP server (`https://seocloud.inovent.ai/api/mcp`, OAuth) so an AI agent can read that evidence and run SEO workflows against it.
+[Inovent.AI SEO Cloud](https://seo.inovent.ai) is a cloud SEO platform for website projects. It stores your business context, keywords, topic clusters, competitors, technical audits, Search Console / Analytics data and backlinks as saved project evidence, and records agent work on a durable **Agent plan** that humans can review. This plugin connects Claude and Codex to SEO Cloud through its remote MCP server (`https://seocloud.inovent.ai/api/mcp`, OAuth) so an AI agent can read that evidence and run SEO workflows against it.
 
-> **A paid plan or free trial is required.** The plugin is only a connector: every operation runs against an Inovent.Ai SEO Cloud account, and metered operations (keyword research, audits, competitor analysis, article generation) are limited by your plan's quota. [Start a free trial](https://seocloud.inovent.ai/start) or subscribe to a paid plan before installing.
+> **A paid plan or free trial is required.** The plugin is only a connector: every operation runs against an Inovent.AI SEO Cloud account, and metered operations (keyword research, audits, competitor analysis, article generation) are limited by your plan's quota. [Start a free trial](https://seocloud.inovent.ai/start) or subscribe to a paid plan before installing.
 
 ## Operations
 
@@ -53,7 +53,7 @@ submission/                                What to paste into each submission po
 scripts/                                   sync, validate and audit tooling
 ```
 
-## Data sent to Inovent.Ai SEO Cloud
+## Data sent to Inovent.AI SEO Cloud
 
 The plugin has no backend of its own. Your agent talks directly to the SEO Cloud MCP server over HTTPS, and only the data needed for the operation you request is exchanged:
 
@@ -63,11 +63,11 @@ The plugin has no backend of its own. Your agent talks directly to the SEO Cloud
 - **Content you ask the agent to create or edit:** briefs, cluster groupings and article drafts.
 - **Results returned to your agent:** saved evidence from your project (audits, keywords, clusters, competitor analysis, Search Console / Analytics data and backlinks), which your agent then sees in the conversation.
 
-Reading saved evidence never starts crawls, syncs or provider queries. For how Inovent.Ai handles, stores and retains this data, see the [privacy policy](https://seo.inovent.ai/privacy) and [terms of service](https://seo.inovent.ai/terms).
+Reading saved evidence never starts crawls, syncs or provider queries. For how Inovent.AI handles, stores and retains this data, see the [privacy policy](https://seo.inovent.ai/privacy) and [terms of service](https://seo.inovent.ai/terms).
 
 ## Install
 
-Requires an Inovent.Ai SEO Cloud account on a paid plan or free trial ([start here](https://seocloud.inovent.ai/start)); sign in when your client prompts for the SEO Cloud connection.
+Requires an Inovent.AI SEO Cloud account on a paid plan or free trial ([start here](https://seocloud.inovent.ai/start)); sign in when your client prompts for the SEO Cloud connection.
 
 Claude Code:
 
@@ -76,7 +76,7 @@ Claude Code:
 /plugin install inovent-seo-cloud@inovent-ai
 ```
 
-Codex: `codex plugin marketplace add inovent-ai/seo-skills`, then install **Inovent.Ai SEO Cloud** from `/plugins`.
+Codex: `codex plugin marketplace add inovent-ai/seo-skills`, then install **Inovent.AI SEO Cloud** from `/plugins`.
 
 ## Updating skills
 

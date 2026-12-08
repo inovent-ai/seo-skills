@@ -1,6 +1,6 @@
 ---
 name: keyword-clustering
-description: Review saved topic clusters in Inovent.Ai SEO Cloud and run a cluster proposal from selected keywords, then optionally apply groups or generate briefs on request. Use when grouping keywords into topics, planning pillar pages, or checking topical coverage.
+description: Review saved topic clusters in Inovent.AI SEO Cloud and run a cluster proposal from selected keywords, then optionally apply groups or generate briefs on request. Use when grouping keywords into topics, planning pillar pages, or checking topical coverage.
 ---
 
 # Keyword clustering

@@ -1,7 +1,7 @@
 {
   "name": "local-seo",
   "version": "1.0.2",
-  "description": "Review local SEO evidence in Inovent.Ai SEO Cloud (business profile, local strength, citations, geo-grid rankings and connected Google Business Profile data), and run a metered geo-grid scan on request. Use when asked about local rankings, map pack visibility, citations, Google Business Profile reviews or performance.",
+  "description": "Review local SEO evidence in Inovent.AI SEO Cloud (business profile, local strength, citations, geo-grid rankings and connected Google Business Profile data), and run a metered geo-grid scan on request. Use when asked about local rankings, map pack visibility, citations, Google Business Profile reviews or performance.",
   "triggers": [
     "review my local SEO",
     "run a local rank grid"
