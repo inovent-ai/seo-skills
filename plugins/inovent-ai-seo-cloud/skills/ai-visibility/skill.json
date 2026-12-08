@@ -1,0 +1,63 @@
+{
+  "name": "ai-visibility",
+  "version": "1.1.0",
+  "description": "Review saved AI Visibility results in Inovent.AI SEO Cloud (how often AI engines mention or cite the brand for monitored prompts), manage monitoring prompts, and start a metered snapshot run or retry failed answers on request. Use when asked about AI search visibility, brand mentions or citations in ChatGPT, Perplexity, Gemini, Claude or Grok answers.",
+  "triggers": [
+    "review my AI visibility",
+    "run an AI visibility check"
+  ],
+  "prerequisites": [
+    "A project is selected; saved results are available, or the user explicitly requests a new snapshot."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "read_ai_visibility_overview",
+    "read_ai_visibility_settings",
+    "read_ai_visibility_prompts",
+    "read_ai_visibility_run",
+    "read_ai_visibility_evidence",
+    "read_ai_visibility_quota",
+    "create_ai_visibility_prompt",
+    "estimate_ai_visibility_run",
+    "start_ai_visibility_run",
+    "estimate_failed_ai_visibility_answers",
+    "retry_failed_ai_visibility_answers"
+  ],
+  "boundaries": [
+    "Do not start a run or retry answers unless the user explicitly asks.",
+    "Do not claim improvement without comparable runs or completeness from a partial run."
+  ],
+  "costs": "Evidence reads are read-only. Snapshots and retries use managed AI Visibility query credits; the estimate does not reserve credits and no numeric cost is inferred. Require an explicit request and server admission.",
+  "evidence": "Name the run, engines, prompts, completion counts, evidence revision and coverage limitations.",
+  "recovery": "On timeout recover the same plan action and run before retrying; never start a replacement run. Checkpoint run IDs and limits.",
+  "output": "Return run ID/time, engines and prompts covered, mention and citation findings, failed answers, limitations and next step.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Summarize recent AI visibility trends"
+    },
+    {
+      "name": "partial run",
+      "input": "A run has failed answers"
+    },
+    {
+      "name": "quota",
+      "input": "Estimate before starting a snapshot"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  }
+}

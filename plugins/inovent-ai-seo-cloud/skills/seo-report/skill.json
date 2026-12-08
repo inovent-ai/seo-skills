@@ -1,0 +1,73 @@
+{
+  "name": "seo-report",
+  "version": "1.1.0",
+  "description": "Prepare an evidence-grounded SEO report from saved Inovent.AI SEO Cloud data (audits, keywords, Search Console, Analytics and backlinks), with source windows and freshness, and optionally save a report artifact. Use when asked for an SEO report, monthly summary or performance update.",
+  "triggers": [
+    "prepare an SEO report",
+    "summarize SEO performance"
+  ],
+  "prerequisites": [
+    "A project is selected."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "get_job_result",
+    "get_quota",
+    "strategy_narrative_get",
+    "strategy_decision_report_get",
+    "strategy_narrative_generate",
+    "strategy_decision_report_generate",
+    "strategy_report_artifact_generate",
+    "strategy_report_artifact_get",
+    "get_site_overview",
+    "get_audit_issues",
+    "get_keywords",
+    "get_gsc_performance",
+    "get_ga4_metrics",
+    "get_backlinks"
+  ],
+  "boundaries": [
+    "Do not fabricate zeroes for missing sources.",
+    "Do not claim data is current without a returned observation time."
+  ],
+  "costs": "Evidence reads are read-only. Report generation may use the server-authoritative AI allowance and provider budget; get_quota is a non-reserving snapshot and no numeric cost is inferred. Require an explicit generation request and server admission.",
+  "evidence": "Name each source, reporting window, freshness and coverage limitation.",
+  "recovery": "If a source is disconnected or unavailable, mark its section unavailable and continue with independent sources. On timeout recover the same plan action/job before retrying; checkpoint missing evidence and report/artifact IDs.",
+  "output": "Organize findings, opportunities, risks, source windows/freshness, coverage, report/job/artifact IDs, returned same-origin report draft/artifact appPath and plan checkpoint; separate facts from recommendations.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Summarize available SEO evidence for the latest period"
+    },
+    {
+      "name": "missing integration",
+      "input": "GSC is not connected"
+    },
+    {
+      "name": "partial freshness",
+      "input": "Sources have different observation dates"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  },
+  "novaTools": [
+    "get_site_overview",
+    "get_audit_issues",
+    "get_keywords"
+  ],
+  "unavailableNovaTools": [],
+  "novaInstructions": "Call get_site_overview, get_audit_issues, and get_keywords for saved project evidence. Follow any continuation fields exposed by tools and label incomplete results. Separate observations from recommendations, include source freshness where returned, and do not claim to save a report or plan because this Nova workflow has no durable report-writing action."
+}

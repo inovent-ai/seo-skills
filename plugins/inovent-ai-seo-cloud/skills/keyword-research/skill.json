@@ -1,0 +1,66 @@
+{
+  "name": "keyword-research",
+  "version": "1.1.0",
+  "description": "Analyze saved keyword evidence in Inovent.AI SEO Cloud to rank opportunities and gaps, and run metered keyword research only when the user authorizes it. Use when asked what keywords to target, for search volume or difficulty, or to find keyword opportunities.",
+  "triggers": [
+    "review keyword opportunities",
+    "what keywords should we target"
+  ],
+  "prerequisites": [
+    "A project is selected."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "execute_project_plan_step",
+    "get_job_status",
+    "get_quota",
+    "get_keywords",
+    "run_keyword_research",
+    "estimate_keyword_research",
+    "get_keyword_research",
+    "save_research_keywords",
+    "get_gsc_performance",
+    "get_competitor_analysis"
+  ],
+  "boundaries": [
+    "Do not fabricate search volume, difficulty, or intent.",
+    "Do not imply new provider research was run when only saved data was read."
+  ],
+  "costs": "Saved reads do not consume provider research. New research may consume keyword credits and provider budget; estimate and quota are non-reserving, and server admission is authoritative. Require explicit user authorization.",
+  "evidence": "Separate provider metrics from GSC observations and include observation dates when present.",
+  "recovery": "If integrations or saved keywords are absent, explain the gap without inventing estimates. On timeout recover the same plan action/job before retrying. Checkpoint job IDs, coverage, blockers and next actions.",
+  "output": "Return a prioritized opportunity table with source, freshness, locale, measured versus inferred metrics, result coverage, and confidence limits; link job and plan IDs when present.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Prioritize saved keywords"
+    },
+    {
+      "name": "empty data",
+      "input": "No saved keywords exist"
+    },
+    {
+      "name": "stale evidence",
+      "input": "Keyword metrics are old"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  },
+  "novaTools": [
+    "get_keywords",
+    "get_competitor_analysis"
+  ],
+  "unavailableNovaTools": [],
+  "novaInstructions": "Call get_keywords for saved keyword evidence and get_competitor_analysis for saved competitor gaps. Separate saved provider metrics from any returned GSC observations, and report missing or stale evidence without inventing estimates. This surface does not persist a plan or run provider research."
+}

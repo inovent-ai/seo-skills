@@ -24,7 +24,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 
 ## 1. Claude plugin listing
 
-- Name (permanent): `inovent-seo-cloud`. Display name: **Inovent.Ai SEO Cloud**
+- Name (permanent): `inovent-ai-seo-cloud`. Display name: **Inovent.AI SEO Cloud**
 - GitHub repository: `inovent-ai/seo-skills`, plugin path `plugins/inovent-ai-seo-cloud`
 - Requires a paid claude.ai plan. On Team/Enterprise an Owner submits, or grants the *Directory* permission.
 - Listing fields are already in `.claude-plugin/plugin.json`: `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`.
@@ -35,8 +35,8 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 | Field | Value |
 |---|---|
 | Server URL | `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP) |
-| Name (≤100) | Inovent.Ai SEO Cloud |
-| One-liner (≤200) | Audit, research and plan SEO from your Inovent.Ai SEO Cloud projects, with every action recorded on a durable agent plan. |
+| Name (≤100) | Inovent.AI SEO Cloud |
+| One-liner (≤200) | Audit, research and plan SEO from your Inovent.AI SEO Cloud projects, with every action recorded on a durable agent plan. |
 | Categories | Marketing, Productivity |
 | Documentation | https://github.com/inovent-ai/seo-skills/blob/main/plugins/inovent-ai-seo-cloud/README.md |
 | Privacy policy | https://seo.inovent.ai/privacy |
@@ -47,7 +47,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 
 Description (≤2,000):
 
-> Inovent.Ai SEO Cloud connects Claude to your SEO workspace. Review technical audits with crawl coverage, research and cluster keywords, compare against confirmed competitors, track rankings, check AI visibility, manage local SEO and App Store optimization, turn approved briefs into article drafts, and prepare evidence-grounded reports.
+> Inovent.AI SEO Cloud connects Claude to your SEO workspace. Review technical audits with crawl coverage, research and cluster keywords, compare against confirmed competitors, track rankings, check AI visibility, manage local SEO and App Store optimization, turn approved briefs into article drafts, and prepare evidence-grounded reports.
 >
 > Every session starts by reading the project's durable Agent plan, so work done by Claude, other agents and your team stays in one shared checklist with outcomes and next actions. Read access is the default. Changes require the `seo:write` scope and a project role that allows them. Metered operations such as keyword research, audits and article generation run only on explicit request, against your plan's server-enforced quota. Nothing is published automatically: articles stay internal drafts and publishing creates CMS drafts only.
 

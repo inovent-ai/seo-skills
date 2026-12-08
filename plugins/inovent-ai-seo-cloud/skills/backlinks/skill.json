@@ -1,0 +1,66 @@
+{
+  "name": "backlinks",
+  "version": "1.1.0",
+  "description": "Review saved backlink evidence in Inovent.AI SEO Cloud (backlink profile, referring domains, sync history), find competitor link-gap opportunities, and start a metered backlink sync, gap discovery or prospect verification on request. Use when asked about backlinks, referring domains, link gaps, link building prospects or link quality.",
+  "triggers": [
+    "review my backlinks",
+    "find link gap opportunities"
+  ],
+  "prerequisites": [
+    "A WEB project is selected; saved backlink evidence is available, or the user explicitly requests a refresh."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "get_quota",
+    "list_backlink_profiles",
+    "list_backlink_sync_history",
+    "list_referring_domains",
+    "get_backlinks",
+    "get_page_links",
+    "technical_crawl_links",
+    "list_link_gap_candidates",
+    "list_link_prospects",
+    "start_backlink_sync",
+    "start_link_gap_discovery",
+    "start_link_prospect_verification",
+    "approve_link_gap_candidate"
+  ],
+  "boundaries": [
+    "Do not start a sync, discovery or verification unless the user explicitly asks.",
+    "Do not send outreach or approve candidates in bulk.",
+    "Do not present a capped or single-source sample as the full profile."
+  ],
+  "costs": "Evidence reads are read-only. Backlink syncs, gap discovery and prospect verification are metered and server-admitted; no numeric cost is inferred. Require an explicit request.",
+  "evidence": "Name each source (gsc or csv), sync time, pagination status and coverage limitations.",
+  "recovery": "On timeout recover the same plan action and job before retrying; never start a replacement sync. Checkpoint job IDs and limits.",
+  "output": "Return profile and sync times, referring-domain and link findings with source, gap candidates and prospect status, limitations and next step.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Summarize the backlink profile and referring domains"
+    },
+    {
+      "name": "no source",
+      "input": "No backlink data has been synced"
+    },
+    {
+      "name": "gap review",
+      "input": "Show competitor link-gap candidates"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  }
+}

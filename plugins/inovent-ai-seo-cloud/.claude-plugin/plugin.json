@@ -1,10 +1,10 @@
 {
-  "name": "inovent-seo-cloud",
-  "displayName": "Inovent.Ai SEO Cloud",
-  "version": "1.0.2",
-  "description": "Evidence-grounded SEO workflows for Inovent.Ai SEO Cloud: project setup, technical audits, keyword research and clustering, competitor analysis, content drafts and reports, all through the SEO Cloud MCP server with durable agent plans.",
+  "name": "inovent-ai-seo-cloud",
+  "displayName": "Inovent.AI SEO Cloud",
+  "version": "1.1.0",
+  "description": "Evidence-grounded SEO workflows for Inovent.AI SEO Cloud: project setup, technical audits, keyword research and clustering, competitor analysis, content drafts and reports, all through the SEO Cloud MCP server with durable agent plans.",
   "author": {
-    "name": "Inovent.Ai LLC",
+    "name": "Inovent.AI LLC",
     "url": "https://inovent.ai"
   },
   "homepage": "https://seo.inovent.ai",

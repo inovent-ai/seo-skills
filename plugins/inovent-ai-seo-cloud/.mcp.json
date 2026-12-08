@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "inovent-seo-cloud": {
+    "inovent-ai-seo-cloud": {
       "type": "http",
       "url": "https://seocloud.inovent.ai/api/mcp"
     }
