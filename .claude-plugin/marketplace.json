@@ -12,7 +12,7 @@
     {
       "name": "inovent-seo-cloud",
       "source": "./plugins/inovent-ai-seo-cloud",
-      "description": "Evidence-grounded SEO workflows for Inovent.Ai SEO Cloud through its MCP server.",
+      "description": "Run SEO workflows from your Inovent.Ai SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Seven guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.Ai SEO Cloud subscription or free trial.",
       "version": "1.0.2",
       "category": "productivity",
       "homepage": "https://seo.inovent.ai"

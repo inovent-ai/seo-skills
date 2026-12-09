@@ -18,7 +18,7 @@ MCP server: `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP, OAuth).
 
 ## Setup
 
-1. You need an Inovent.Ai SEO Cloud account ([start a free trial](https://seocloud.inovent.ai/start)).
+1. You need an Inovent.Ai SEO Cloud subscription or free trial ([start a free trial](https://seocloud.inovent.ai/start)).
 2. Install the plugin, then sign in when your client prompts for the SEO Cloud connection and choose your tenant during consent.
 3. Read access uses the `openid`, `user:org:read` and `seo:read` scopes. Changes and metered operations also require `seo:write` and a project role that permits them.
 

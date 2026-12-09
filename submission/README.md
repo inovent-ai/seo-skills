@@ -49,6 +49,8 @@ Description (≤2,000). Paste the text below; each line starting with "- " is on
 
 > Inovent.Ai SEO Cloud brings your SEO workspace into Claude. Ask in plain language and Claude works from your saved project data.
 >
+> Requires an Inovent.Ai SEO Cloud subscription or free trial.
+>
 > What you can do:
 > - Technical audits: crawl your site, review prioritized issues with affected URLs and PageSpeed results, and compare audits to confirm fixes.
 > - Keyword research: find opportunities with volume, difficulty and trends, generate ideas, and build keyword lists.
