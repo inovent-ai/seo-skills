@@ -1,7 +1,7 @@
 {
   "repository": "inovent-ai/inovent-ai-seo",
   "path": ".agents/skills",
-  "revision": "c3374ff2aa8a23a5265e696c3e63af33be11a074",
+  "revision": "10cec1acf78783cc235c67dc92b5fb6e203bba33",
   "skills": [
     {
       "name": "inovent-competitor-analysis",
@@ -23,8 +23,8 @@
       "name": "inovent-keyword-clustering",
       "version": "1.0.5",
       "files": {
-        "SKILL.md": "5f92f06d1e3913c4f1e1df69418fe764f1ed82ab33a525efba87ad1ca6fcf838",
-        "skill.json": "52d9bd909a54ef87944910f607de3d61f7187a305afa6c3c28c581a15361a874"
+        "SKILL.md": "87f87c78ed6203da508321528b711b4ab53544126ff7f98c798c4ad2b4acf618",
+        "skill.json": "8be939209a4f238d11061ade2a915acd1baf83b95b5a8bc391e319b54d27d27a"
       }
     },
     {

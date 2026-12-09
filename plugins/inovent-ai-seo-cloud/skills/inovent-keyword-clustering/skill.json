@@ -28,7 +28,9 @@
     "read_cluster_proposal",
     "generate_cluster_briefs",
     "bulk_assign_cluster_keywords",
-    "create_content_brief"
+    "create_content_brief",
+    "save_cluster_proposal",
+    "apply_cluster_proposal"
   ],
   "boundaries": [
     "Do not claim that a proposal was applied to saved clusters.",
