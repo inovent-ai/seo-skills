@@ -9,6 +9,10 @@ description: Prepare an evidence-grounded SEO report from saved Inovent.Ai SEO C
 
 Use when asked to prepare a report from retained project evidence. Select one WEB project through `list_projects`, following project pagination; use the exact project ID. Resolve the reporting window before comparing periods and use each source's actual returned window.
 
+## Your AI or SEO Cloud AI
+
+Write the report narrative and analysis with your own model by default. SEO Cloud AI is off for MCP clients unless an organization admin turns it on in Settings > MCP, and SEO.Ai MCP never includes it. To report with your own AI: read the evidence (steps 2–3), optionally save a bounded evidence snapshot with `strategy_decision_report_generate` in `mode: "evidence_only"` (no AI), and write the analysis yourself, citing each source window. Use `strategy_narrative_generate` or `strategy_decision_report_generate` in analysis mode (step 4) only when the user asks for SEO Cloud's AI and the tool is available; if a call returns `MCP_MANAGED_AI_DISABLED` or `MCP_PLAN_AI_UNAVAILABLE`, write the analysis yourself instead of retrying.
+
 ## Preflight and bounded workflow
 
 1. Call `get_capabilities`, then `get_project_context`; follow every plan discovery/checklist page and call `get_project_plan_history` and `get_project_plan_reviews`. Reuse the active plan or create one via `upsert_project_plan` with stable request identity, scope, criteria and bounded report steps. Stop if a human review is pending.

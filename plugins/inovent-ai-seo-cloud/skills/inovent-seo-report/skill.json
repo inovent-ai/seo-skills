@@ -1,6 +1,6 @@
 {
   "name": "inovent-seo-report",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "description": "Prepare an evidence-grounded SEO report from saved Inovent.Ai SEO Cloud data (audits, keywords, Search Console, Analytics and backlinks), with source windows and freshness, and optionally save a report artifact. Use when asked for an SEO report, monthly summary or performance update.",
   "triggers": [
     "prepare an SEO report",
@@ -69,5 +69,5 @@
     "get_keywords"
   ],
   "unavailableNovaTools": [],
-  "novaInstructions": "Call get_site_overview, get_audit_issues, and get_keywords for saved project evidence. Follow any continuation fields exposed by tools and label incomplete results. Separate observations from recommendations, include source freshness where returned, and do not claim to save a report or plan because this Nova workflow has no durable report-writing action."
+  "novaInstructions": "Call get_site_overview, get_audit_issues, and get_keywords for saved project evidence. Follow any continuation fields exposed by tools and label incomplete results. Separate observations from recommendations, include source freshness where returned, and do not claim to save a report or plan because this Nova workflow has no durable report-writing action. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
 }

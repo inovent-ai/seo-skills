@@ -1,6 +1,6 @@
 {
   "name": "inovent-project-setup",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "description": "Review and configure an Inovent.Ai SEO Cloud website project, including business context, site overview, saved keywords and competitors, and apply only confirmed changes. Use when setting up a new project, onboarding a site, or checking what a project knows about the business.",
   "triggers": [
     "set up SEO for this project",
@@ -57,5 +57,5 @@
     "license": "Proprietary"
   },
   "unavailableNovaTools": [],
-  "novaInstructions": "Use get_site_overview to inspect available project context, get_keywords for saved keyword evidence, and get_competitors for configured competitor domains. Report missing prerequisites as a checklist for the user. Do not create or change project settings, integrations, competitors, or plans from this read-only Nova workflow."
+  "novaInstructions": "Use get_site_overview to inspect available project context, get_keywords for saved keyword evidence, and get_competitors for configured competitor domains. Report missing prerequisites as a checklist for the user. To connect Search Console or Analytics propose connect_data_source; to save keywords propose add_keywords; to start the first audit propose start_technical_audit. Changes run only after the user approves the plan. Do not change other project settings. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
 }

@@ -9,6 +9,10 @@ description: Analyze saved keyword evidence in Inovent.Ai SEO Cloud to rank oppo
 
 Use when asked to review keyword opportunities or run a specific keyword research operation. Select one project with `list_projects`, following every `next` page until the match is resolved; retain its exact `project_id`. Provider research is English-only and requires a user request, capability, quota and server admission.
 
+## Your AI or SEO Cloud AI
+
+Generate keyword ideas with your own model by default, then measure them with `run_keyword_research` operations `research`, `detail` or `historical-volume`, which use the keyword data provider and no AI. Operation `ai-ideation` uses SEO Cloud AI, which is off for MCP clients unless an organization admin turns it on in Settings > MCP and is never included in SEO.Ai MCP. Use it only when the user asks for it; if it returns `MCP_MANAGED_AI_DISABLED` or `MCP_PLAN_AI_UNAVAILABLE`, brainstorm the ideas yourself and look them up with `research`.
+
 ## Preflight and bounded workflow
 
 1. Call `get_capabilities`; then call `get_project_context` and follow every discovery and checklist page. Read the whole retained checklist, and call `get_project_plan_history` and `get_project_plan_reviews` for that plan. Reuse the active plan. If none exists, create one with `upsert_project_plan` (stable `request_id`, objective, scope, success criteria and bounded checklist) before project work. Preserve attempted/completed work and stop at a human review hold.

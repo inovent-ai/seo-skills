@@ -9,6 +9,10 @@ description: Review saved topic clusters in Inovent.Ai SEO Cloud and run a clust
 
 Use when asked to review existing clusters or generate a proposal from saved terms. Confirm one WEB project via `list_projects`, follow continuation pages, and retain its exact `project_id`.
 
+## Your AI or SEO Cloud AI
+
+Group keywords with your own model by default. SEO Cloud AI is off for MCP clients unless an organization admin turns it on in Settings > MCP, and SEO.Ai MCP never includes it. To cluster with your own AI: read the saved keywords (step 2), propose groups from observed terms, intent and returned metrics, and present them as suggestions. On the user's request, assign keywords to existing clusters with `bulk_assign_cluster_keywords`, and write briefs yourself with `create_content_brief`. Use `start_cluster_proposal` and `generate_cluster_briefs` (steps 3–5) only when the user asks for SEO Cloud's AI and the tools are available; if a call returns `MCP_MANAGED_AI_DISABLED` or `MCP_PLAN_AI_UNAVAILABLE`, continue with your own AI instead of retrying.
+
 ## Preflight and bounded workflow
 
 1. Call `get_capabilities`, then `get_project_context`; follow every discovery and checklist page. Read `get_project_plan_history` and `get_project_plan_reviews`. Reuse the active plan or create one with `upsert_project_plan`, stable `request_id`, scope, success criteria and bounded steps. Do not duplicate plans or overwrite attempted/completed actions.

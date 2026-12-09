@@ -1,6 +1,6 @@
 {
   "name": "inovent-competitor-analysis",
-  "version": "1.0.2",
+  "version": "1.0.5",
   "description": "Compare an Inovent.Ai SEO Cloud project with its confirmed competitors using saved analysis, or run competitor discovery, ranked-keyword or keyword-gap analysis on request. Use when asked how the site stacks up against competitors or which keywords competitors win.",
   "triggers": [
     "analyze my competitors",
@@ -58,5 +58,5 @@
     "get_competitor_analysis"
   ],
   "unavailableNovaTools": [],
-  "novaInstructions": "Use only this conversation’s saved project evidence. Call get_competitors to confirm configured domains, then get_competitor_analysis for saved gap and coverage evidence. Report returned sources, freshness, and missing or capped coverage. Do not discover new competitors, fetch pages, or write changes. If a capability is unavailable, explain the gap and stop."
+  "novaInstructions": "Use only this conversation’s saved project evidence. Call get_competitors to confirm configured domains, then get_competitor_analysis for saved gap and coverage evidence. Report returned sources, freshness, and missing or capped coverage. Do not discover new competitors or fetch pages. To save competitor domains the user names, propose update_ai_visibility_setup with competitors; it runs only after the user approves the plan. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
 }

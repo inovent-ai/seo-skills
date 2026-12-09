@@ -41,17 +41,19 @@ Try: *"List my SEO Cloud projects, then summarize the latest technical audit for
 
 ## Data and third parties
 
-Reading saved project evidence sends nothing to third parties. A skill sends data to an outside service only when you ask it to start new work. Results always return to the AI app you are using (Claude, ChatGPT or Codex).
+Your AI app (Claude, ChatGPT or Codex) does the writing and analysis with its own model, and every result returns to it. Reading saved project evidence sends nothing to third parties. A skill sends data to an outside service only when you ask it to start new work.
+
+**SEO Cloud AI is off for these skills by default.** Rows marked *if enabled* apply only when an organization owner or admin turns on **SEO Cloud AI for MCP clients** in SEO Cloud under Settings > MCP. The SEO.Ai MCP plan never includes SEO Cloud AI.
 
 | Skill | Third parties | What is sent, and when |
 |---|---|---|
 | `inovent-project-setup` | None | Reads saved project data and business context only. |
 | `inovent-seo-audit` | Your own website; Google PageSpeed Insights | A new audit crawls your site and sends page URLs to PageSpeed Insights. Reviewing a saved audit sends nothing. |
-| `inovent-keyword-research` | DataForSEO; SEO Cloud's AI provider | Keyword research sends your terms, location and language to DataForSEO. AI keyword ideas send your seed topic and business context to the AI provider. Search Console figures come from data already synced. |
-| `inovent-keyword-clustering` | SEO Cloud's AI provider | A cluster proposal sends the selected keywords. Generating briefs sends cluster keywords and project context. |
+| `inovent-keyword-research` | DataForSEO; SEO Cloud's AI provider (if enabled) | Keyword research sends your terms, location and language to DataForSEO. If enabled, SEO Cloud AI keyword ideas send your seed topic and business context to the AI provider. Search Console figures come from data already synced. |
+| `inovent-keyword-clustering` | SEO Cloud's AI provider (if enabled) | None by default. If enabled, a cluster proposal sends the selected keywords and generating briefs sends cluster keywords and project context. |
 | `inovent-competitor-analysis` | DataForSEO | Competitor discovery, ranked-keyword and keyword-gap runs send your domain, competitor domains and target location. |
-| `inovent-content-draft` | Perplexity; SEO Cloud's AI provider | Generating a draft sends the brief, keywords and business context for research and writing. |
-| `inovent-seo-report` | SEO Cloud's AI provider | Narrative and decision reports send summarized project evidence (audit, keyword, traffic and backlink figures). Reading saved reports sends nothing. |
+| `inovent-content-draft` | Perplexity and SEO Cloud's AI provider (if enabled) | None by default: your AI app writes the draft and saves it. If enabled, SEO Cloud article generation sends the brief, keywords and business context for research and writing. |
+| `inovent-seo-report` | SEO Cloud's AI provider (if enabled) | None by default: evidence snapshots use no AI. If enabled, narrative and decision-report analysis send summarized project evidence (audit, keyword, traffic and backlink figures). |
 
 **SEO Cloud's AI provider** is the model service SEO Cloud uses for AI generation. It is currently OpenAI, and Inovent.Ai may route requests to Microsoft Azure AI Foundry, Google Gemini, Anthropic, Perplexity or xAI. See the [privacy policy](https://seo.inovent.ai/privacy) for how each provider handles data.
 
