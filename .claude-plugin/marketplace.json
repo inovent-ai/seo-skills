@@ -1,19 +1,19 @@
 {
   "name": "inovent-ai",
   "owner": {
-    "name": "Inovent.Ai LLC",
+    "name": "Inovent.AI LLC",
     "url": "https://inovent.ai"
   },
   "metadata": {
-    "description": "Official Inovent.Ai plugins for Claude.",
-    "version": "1.0.5"
+    "description": "Official Inovent.AI plugins for Claude.",
+    "version": "1.1.1"
   },
   "plugins": [
     {
-      "name": "inovent-seo-cloud",
+      "name": "inovent-ai-seo-cloud",
       "source": "./plugins/inovent-ai-seo-cloud",
-      "description": "Run SEO workflows from your Inovent.Ai SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Seven guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.Ai SEO Cloud subscription or free trial.",
-      "version": "1.0.5",
+      "description": "Run SEO workflows from your Inovent.AI SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Ten guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.AI SEO Cloud subscription or free trial.",
+      "version": "1.1.1",
       "category": "productivity",
       "homepage": "https://seo.inovent.ai"
     }

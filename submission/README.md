@@ -24,7 +24,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 
 ## 1. Claude plugin listing
 
-- Name (permanent): `inovent-seo-cloud`. Display name: **Inovent.Ai SEO Cloud**
+- Name (permanent): `inovent-ai-seo-cloud`. Display name: **Inovent.AI SEO Cloud**
 - GitHub repository: `inovent-ai/seo-skills`, plugin path `plugins/inovent-ai-seo-cloud`
 - Requires a paid claude.ai plan. On Team/Enterprise an Owner submits, or grants the *Directory* permission.
 - Listing fields are already in `.claude-plugin/plugin.json`: `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`.
@@ -35,8 +35,8 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 | Field | Value |
 |---|---|
 | Server URL | `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP) |
-| Name (≤100) | Inovent.Ai SEO Cloud |
-| One-liner (≤200) | Run technical audits, keyword research, competitor analysis, rank tracking, local SEO and content workflows from your Inovent.Ai SEO Cloud projects. |
+| Name (≤100) | Inovent.AI SEO Cloud |
+| One-liner (≤200) | Run technical audits, keyword research, competitor analysis, rank tracking, local SEO and content workflows from your Inovent.AI SEO Cloud projects. |
 | Categories | Marketing, Productivity |
 | Documentation | https://github.com/inovent-ai/seo-skills/blob/main/plugins/inovent-ai-seo-cloud/README.md |
 | Privacy policy | https://seo.inovent.ai/privacy |
@@ -47,9 +47,9 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 
 Description (≤2,000). Paste the text below; each line starting with "- " is one workflow.
 
-> Inovent.Ai SEO Cloud brings your SEO workspace into Claude. Ask in plain language and Claude works from your saved project data.
+> Inovent.AI SEO Cloud brings your SEO workspace into Claude. Ask in plain language and Claude works from your saved project data.
 >
-> Requires an Inovent.Ai SEO Cloud subscription or free trial.
+> Requires an Inovent.AI SEO Cloud subscription or free trial.
 >
 > What you can do:
 > - Technical audits: crawl your site, review prioritized issues with affected URLs and PageSpeed results, and compare audits to confirm fixes.

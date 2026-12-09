@@ -4,59 +4,83 @@
   "revision": "10cec1acf78783cc235c67dc92b5fb6e203bba33",
   "skills": [
     {
-      "name": "inovent-competitor-analysis",
-      "version": "1.0.5",
+      "name": "ai-visibility",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "5c82789669416fbc24dfab973b09ba0a3d53be0bf692c8d42c981b75fa67530e",
-        "skill.json": "53b6539ae76d0ec58400e942ad31de7541ec5ad17532a7a79c5534c846947ac6"
+        "SKILL.md": "1f5f8c395b30252dd7c7d22654829e0bdb3f399d815c3e7bbee61110633d61de",
+        "skill.json": "97af43e743ba64384fe80340300a7d89cff62b4ca2da8d170213514fe0c31d03"
       }
     },
     {
-      "name": "inovent-content-draft",
-      "version": "1.0.5",
+      "name": "backlinks",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "6e8195421007419133e16f6bc88f05ac25b04450b5cd17f8c4654f6fa9fb66f3",
-        "skill.json": "845e4c8bb3772f0e494349a41adbaded36e4b12609653861276af4b8e26a9f8c"
+        "SKILL.md": "39cd4e3421466855d45e5a512150424156844243f73f8f7c03a654ad4cba6e3d",
+        "skill.json": "df6a2103da2d61495b83b6247eb8969fbf03e43b83c699a4db45fe9e0939c568"
       }
     },
     {
-      "name": "inovent-keyword-clustering",
-      "version": "1.0.5",
+      "name": "competitor-analysis",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "87f87c78ed6203da508321528b711b4ab53544126ff7f98c798c4ad2b4acf618",
-        "skill.json": "8be939209a4f238d11061ade2a915acd1baf83b95b5a8bc391e319b54d27d27a"
+        "SKILL.md": "d5f616b88420b7215cd390b31ecd0bc222a8759ef75d7048b2ab2bf9df7c0487",
+        "skill.json": "cbc8cc9e7f6aea02ae2eda7c539a7992ac2afd3d884fe210d58680e91b1d4ab2"
       }
     },
     {
-      "name": "inovent-keyword-research",
-      "version": "1.0.5",
+      "name": "content-draft",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "cdb0eb41af1f4e6bf74890a22016d6f1c307f5b19c0dce3ad7478e62a8935e3a",
-        "skill.json": "e4121464778b325cbcff3d07f89990ccf5702a50989d75df7c3e677c91ea525f"
+        "SKILL.md": "72fafaa6e3f27a8fe71e2512f93bf0c995e261d017e299ab0e7226765c7e56a3",
+        "skill.json": "38d9b68a6700ee0e6ef0fc429df4df03f35e346b19c16487cd891aac6ee01a02"
       }
     },
     {
-      "name": "inovent-project-setup",
-      "version": "1.0.5",
+      "name": "keyword-clustering",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "f904e702ef63de45dced4850d5a132a9da53d0bd97f92050cef57a8311fa606e",
-        "skill.json": "514f41d1191a08b0d4408cd42220e675307b3da00e2a3dde3fc4037b76ce284a"
+        "SKILL.md": "d4e4e7dc38d58223f01e0a04361ecceebfdd26b08a81227b3b2e6b15adf2cf36",
+        "skill.json": "d6354aadd24afbd58ef56786a829cc8b58395a24752c135d012ffa781d792568"
       }
     },
     {
-      "name": "inovent-seo-audit",
-      "version": "1.0.5",
+      "name": "keyword-research",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "93da82b072c84ebb9468397577ad022ff88f93248631a75fd13849c6e1010447",
-        "skill.json": "fe9e8568bad0464596b01f80bc0e8cc3bbde0bb2dbc389e4973df32cfbfb51ec"
+        "SKILL.md": "63ba7e08fa81be3c96c0a36cda94c9b35f0b3c2f71794770ac4f4231e70e2c74",
+        "skill.json": "12eb22b14f685ba618549fc7d82ff63a29418ca2d5cdcc0e8f1e89af609526f4"
       }
     },
     {
-      "name": "inovent-seo-report",
-      "version": "1.0.5",
+      "name": "local-seo",
+      "version": "1.1.1",
       "files": {
-        "SKILL.md": "1e709feb0cef4327904ea761fc1d2d04454619f576eda5f99969438ae070b4ff",
-        "skill.json": "7741e2363fa300271a53591be186795ec2820dd0cb96291d0c0c3d15d609cd47"
+        "SKILL.md": "f7272a86813379f176c2c5dbc101cd3df17a56ff5aed65f083b53dee6093e25e",
+        "skill.json": "1f5517aa267ee18852d3d7b20674aea5da2145e00f3d4d513e52aa9b902d4ef9"
+      }
+    },
+    {
+      "name": "project-setup",
+      "version": "1.1.1",
+      "files": {
+        "SKILL.md": "aab4c1b234e304296b2e31271b52c797895c02122e5512536cca29132ab9d510",
+        "skill.json": "62303ec1f4ae76a2ac5eaeaf35a2e1a0030e672e89e4bda97e54753ae96fe5e5"
+      }
+    },
+    {
+      "name": "seo-audit",
+      "version": "1.1.1",
+      "files": {
+        "SKILL.md": "2e74abf2e79a1a6d26b82ac1aa0b8d7e29ad66a4839dec1cacf0c1ac28e1d2f6",
+        "skill.json": "016bb79db801c8a88f606e6e1a3f8e00dc74fb9f7ca85821733b5cfa86b58875"
+      }
+    },
+    {
+      "name": "seo-report",
+      "version": "1.1.1",
+      "files": {
+        "SKILL.md": "46728c0a73049812edf50b6624076315db8a25653c92c6f7083af714807c969e",
+        "skill.json": "d7e6aa346c25a678f7509bac0556e708ddd93fd48f7f3dbac8267d849bb8f383"
       }
     }
   ]

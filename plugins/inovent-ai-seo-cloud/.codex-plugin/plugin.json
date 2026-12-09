@@ -1,9 +1,9 @@
 {
-  "name": "inovent-seo-cloud",
-  "version": "1.0.5",
-  "description": "Run SEO workflows from your Inovent.Ai SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Seven guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.Ai SEO Cloud subscription or free trial.",
+  "name": "inovent-ai-seo-cloud",
+  "version": "1.1.1",
+  "description": "Run SEO workflows from your Inovent.AI SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Ten guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.AI SEO Cloud subscription or free trial.",
   "author": {
-    "name": "Inovent.Ai LLC",
+    "name": "Inovent.AI LLC",
     "url": "https://inovent.ai"
   },
   "homepage": "https://seo.inovent.ai",
@@ -20,10 +20,10 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Inovent.Ai SEO Cloud",
+    "displayName": "Inovent.AI SEO Cloud",
     "shortDescription": "Audit, research and plan SEO from your SEO Cloud projects.",
-    "longDescription": "Connects Codex and ChatGPT to Inovent.Ai SEO Cloud. Run technical audits and compare them to confirm fixes, research and cluster keywords, analyze competitors and keyword gaps, track rankings, turn approved briefs into cited article drafts and plan the content calendar, review Search Console and Analytics traffic, monitor backlinks and link prospects, manage local SEO with Google Business Profile, citations and geo-grids, track AI visibility, optimize App Store listings and prepare evidence-grounded reports. Every workflow reads your saved project evidence first, records its work on the project's shared Agent plan, and asks before starting any paid research or generation. Requires an Inovent.Ai SEO Cloud subscription or free trial.",
-    "developerName": "Inovent.Ai LLC",
+    "longDescription": "Connects Codex and ChatGPT to Inovent.AI SEO Cloud. Run technical audits and compare them to confirm fixes, research and cluster keywords, analyze competitors and keyword gaps, track rankings, turn approved briefs into cited article drafts and plan the content calendar, review Search Console and Analytics traffic, monitor backlinks and link prospects, manage local SEO with Google Business Profile, citations and geo-grids, track AI visibility, optimize App Store listings and prepare evidence-grounded reports. Every workflow reads your saved project evidence first, records its work on the project's shared Agent plan, and asks before starting any paid research or generation. Requires an Inovent.AI SEO Cloud subscription or free trial.",
+    "developerName": "Inovent.AI LLC",
     "category": "Productivity",
     "capabilities": [
       "Interactive",

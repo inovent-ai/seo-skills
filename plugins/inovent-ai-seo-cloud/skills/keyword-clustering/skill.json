@@ -1,0 +1,69 @@
+{
+  "name": "keyword-clustering",
+  "version": "1.1.1",
+  "description": "Review saved topic clusters in Inovent.AI SEO Cloud and run a cluster proposal from selected keywords, then optionally apply groups or generate briefs on request. Use when grouping keywords into topics, planning pillar pages, or checking topical coverage.",
+  "triggers": [
+    "review keyword clusters",
+    "organize these keyword themes"
+  ],
+  "prerequisites": [
+    "A project is selected and has saved keywords."
+  ],
+  "tools": [
+    "list_projects",
+    "get_capabilities",
+    "get_project_context",
+    "upsert_project_plan",
+    "update_project_plan_step",
+    "execute_project_plan_step",
+    "get_project_plan_action",
+    "get_project_plan_history",
+    "get_project_plan_reviews",
+    "get_job_status",
+    "get_quota",
+    "get_keywords",
+    "get_topic_clusters",
+    "start_cluster_proposal",
+    "list_cluster_proposals",
+    "read_cluster_proposal",
+    "generate_cluster_briefs",
+    "bulk_assign_cluster_keywords",
+    "create_content_brief",
+    "save_cluster_proposal",
+    "apply_cluster_proposal"
+  ],
+  "boundaries": [
+    "Do not claim that a proposal was applied to saved clusters.",
+    "Do not combine terms across locales without evidence."
+  ],
+  "costs": "Saved reads are read-only. Proposal and brief generation may consume server-controlled quota; balance snapshots do not reserve capacity. Require explicit authorization and server admission.",
+  "evidence": "Use returned cluster membership and saved keyword records; call out missing locale or intent data.",
+  "recovery": "When data is absent or stale, state the gap. On timeout recover the same plan action/job before retrying. Checkpoint proposal IDs, job status, limitations and next actions.",
+  "output": "Return existing clusters, candidate themes or saved proposal/job IDs, selected term evidence, coverage, status, and a next action; distinguish proposed from applied groups.",
+  "evaluations": [
+    {
+      "name": "happy path",
+      "input": "Review saved clusters and keyword coverage"
+    },
+    {
+      "name": "no clusters",
+      "input": "No cluster records exist"
+    },
+    {
+      "name": "mixed locale",
+      "input": "Terms have conflicting locales"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "owner": "Inovent.AI",
+    "source": null,
+    "license": "Proprietary"
+  },
+  "novaTools": [
+    "get_keywords",
+    "get_topic_clusters"
+  ],
+  "unavailableNovaTools": [],
+  "novaInstructions": "Call get_keywords and get_topic_clusters for saved project data. Follow returned continuation fields within the tool’s limits; state whether results are complete or partial. Explain cluster membership and gaps only from returned evidence. Creating and saving clusters happens in this chat: propose create_cluster for one cluster (pillar hub_keyword plus member keywords), create_clusters to save several clusters from one proposal, and add_to_cluster to add keywords to an existing cluster (cluster id or name from get_topic_clusters). Each runs only after the user approves the plan. Never say this chat cannot create or save topic clusters. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
+}

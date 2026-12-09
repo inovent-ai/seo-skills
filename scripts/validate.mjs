@@ -21,7 +21,7 @@ const codexMarket = await json('.agents/plugins/marketplace.json');
 const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
 
 const rootLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
-if (!/Proprietary License/.test(rootLicense)) fail('Root LICENSE must be the Inovent.Ai proprietary license.');
+if (!/Proprietary License/.test(rootLicense)) fail('Root LICENSE must be the Inovent.AI proprietary license.');
 if (rootLicense !== await readFile(path.join(plugin, 'LICENSE'), 'utf8').catch(() => '')) fail('plugins/inovent-ai-seo-cloud/LICENSE must match the root LICENSE.');
 for (const manifest of [claude, codex]) if (manifest.license !== 'Proprietary') fail('Plugin manifests must declare license Proprietary.');
 if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
@@ -32,8 +32,8 @@ for (const market of [claudeMarket, codexMarket]) {
 }
 const claudeEntry = claudeMarket.plugins.find((p) => p.name === claude.name);
 if (claudeEntry && claudeEntry.version !== claude.version) fail('Claude marketplace version differs from plugin.json.');
-const server = mcp.mcpServers?.['inovent-seo-cloud'];
-if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-seo-cloud server.');
+const server = mcp.mcpServers?.['inovent-ai-seo-cloud'];
+if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-ai-seo-cloud server.');
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
 }

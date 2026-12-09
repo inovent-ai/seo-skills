@@ -1,11 +1,11 @@
 {
   "name": "inovent-ai",
   "interface": {
-    "displayName": "Inovent.Ai"
+    "displayName": "Inovent.AI"
   },
   "plugins": [
     {
-      "name": "inovent-seo-cloud",
+      "name": "inovent-ai-seo-cloud",
       "source": {
         "source": "local",
         "path": "./plugins/inovent-ai-seo-cloud"
