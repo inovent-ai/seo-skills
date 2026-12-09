@@ -37,6 +37,15 @@ if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https 
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
 }
+// The Claude directory scanner reads image bytes as text and refuses files whose compressed
+// data happens to spell a download-and-run command. Re-export (for example at another
+// compression level) until this passes.
+const shellPattern = /(curl|wget|iwr|irm|iex|bash|powershell|invoke-|\|\s*(ba|z)?sh\b|\bsh\s+-c|chmod|\/bin\/)/i;
+for (const rel of ['.claude-plugin/icon.png', 'assets/icon.png', 'assets/logo.png']) {
+  const bytes = await readFile(path.join(plugin, rel)).catch(() => null);
+  const hit = bytes?.toString('latin1').match(shellPattern);
+  if (hit) fail(`${rel} contains bytes that read as a shell command (${JSON.stringify(hit[0])}); re-export it.`);
+}
 for (const url of [claude.privacyPolicyUrl, claude.termsOfServiceUrl, codex.interface?.privacyPolicyURL, codex.interface?.termsOfServiceURL]) {
   if (!url?.startsWith('https://')) fail(`Policy URL must be https: ${url}`);
 }

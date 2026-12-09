@@ -20,7 +20,7 @@
     "competitor-analysis",
     "mcp"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/inovent-ai/seo-skills/blob/main/plugins/inovent-ai-seo-cloud/README.md",
   "supportUrl": "https://inovent.ai/contact"
 }

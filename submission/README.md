@@ -42,7 +42,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 | Privacy policy | https://seo.inovent.ai/privacy |
 | Terms | https://seo.inovent.ai/terms |
 | Support | https://inovent.ai/contact |
-| Icon | `plugins/inovent-ai-seo-cloud/assets/icon.png` (1024×1024) |
+| Icon | `plugins/inovent-ai-seo-cloud/.claude-plugin/icon.png` (1024×1024; Codex uses the same image at `assets/icon.png`) |
 | Auth | OAuth 2.0 via Clerk; scopes `openid user:org:read seo:read` (default) + `seo:write` (opt-in) |
 
 Description (≤2,000). Paste the text below; each line starting with "- " is one workflow.
