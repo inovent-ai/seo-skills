@@ -1,8 +1,8 @@
 {
   "name": "inovent-ai-seo-cloud",
   "displayName": "Inovent.AI SEO Cloud",
-  "version": "1.1.0",
-  "description": "Evidence-grounded SEO workflows for Inovent.AI SEO Cloud: project setup, technical audits, keyword research and clustering, competitor analysis, content drafts and reports, all through the SEO Cloud MCP server with durable agent plans.",
+  "version": "1.1.1",
+  "description": "Run SEO workflows from your Inovent.AI SEO Cloud projects: technical audits, keyword research, topic clusters, competitor analysis, rank tracking, content drafts and calendar, Search Console and Analytics traffic, backlinks, local SEO, AI visibility, App Store optimization and reports. Ten guided skills read your saved evidence first, record work on the project's shared Agent plan and ask before any paid operation. Requires an Inovent.AI SEO Cloud subscription or free trial.",
   "author": {
     "name": "Inovent.AI LLC",
     "url": "https://inovent.ai"
@@ -20,7 +20,7 @@
     "competitor-analysis",
     "mcp"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/inovent-ai/seo-skills/blob/main/plugins/inovent-ai-seo-cloud/README.md",
   "supportUrl": "https://inovent.ai/contact"
 }

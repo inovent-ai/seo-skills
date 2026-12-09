@@ -38,7 +38,7 @@ for (const upstreamName of names) {
     await writeFile(path.join(to, file), bytes);
     files[file] = sha256(bytes);
   }
-  const meta = JSON.parse(await readFile(path.join(from, 'skill.json'), 'utf8'));
+  const meta = JSON.parse(await readFile(path.join(to, 'skill.json'), 'utf8')); // rebranded copy
   const title = name.split('-').map((w) => (w === 'seo' ? 'SEO' : w[0].toUpperCase() + w.slice(1))).join(' ');
   await mkdir(path.join(to, 'agents'), { recursive: true });
   await writeFile(path.join(to, 'agents/openai.yaml'), [

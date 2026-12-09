@@ -1,6 +1,6 @@
 {
   "name": "seo-audit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Summarize a saved technical SEO audit in Inovent.AI SEO Cloud with crawl coverage, prioritized findings and affected URLs, compare two audits, or start a fresh audit on request. Use when asked about technical SEO issues, site health, crawl errors or audit results.",
   "triggers": [
     "review my SEO audit",
@@ -31,7 +31,9 @@
   ],
   "novaTools": [
     "get_audit_issues",
-    "get_site_overview"
+    "get_site_overview",
+    "audit_findings",
+    "audit_affected_urls"
   ],
   "boundaries": [
     "Do not start or repeat a crawl unless the user explicitly asks and the product exposes that operation.",
@@ -62,5 +64,5 @@
     "license": "Proprietary"
   },
   "unavailableNovaTools": [],
-  "novaInstructions": "Call get_site_overview and get_audit_issues to inspect the currently saved audit. Distinguish findings from recommendations and cite returned evidence. Do not start a new crawl, change settings, or write fixes. If the audit is absent or incomplete, report that limitation and the next user action."
+  "novaInstructions": "Call get_site_overview and audit_findings (or get_audit_issues) to inspect the latest saved audit, and audit_affected_urls to drill into affected pages. Distinguish findings from recommendations and cite returned evidence. If no completed audit exists, or the user asks to run one, propose the start_technical_audit action; it runs only after the user approves the plan, so never claim a crawl started before approval. Do not write fixes. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
 }

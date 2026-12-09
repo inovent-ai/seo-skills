@@ -1,6 +1,6 @@
 {
   "name": "keyword-research",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Analyze saved keyword evidence in Inovent.AI SEO Cloud to rank opportunities and gaps, and run metered keyword research only when the user authorizes it. Use when asked what keywords to target, for search volume or difficulty, or to find keyword opportunities.",
   "triggers": [
     "review keyword opportunities",
@@ -62,5 +62,5 @@
     "get_competitor_analysis"
   ],
   "unavailableNovaTools": [],
-  "novaInstructions": "Call get_keywords for saved keyword evidence and get_competitor_analysis for saved competitor gaps. Separate saved provider metrics from any returned GSC observations, and report missing or stale evidence without inventing estimates. This surface does not persist a plan or run provider research."
+  "novaInstructions": "Call get_keywords for saved keyword evidence and get_competitor_analysis for saved competitor gaps. Separate saved provider metrics from any returned GSC observations, and report missing or stale evidence without inventing estimates. To run new provider research propose the research_keywords action (metered; it runs only after the user approves the plan). To keep chosen keywords propose save_keyword_list or add_keywords. Never say this chat cannot run or save keyword research. When a chart would help or the user asks for a graph, call create_visualization with the matching dataset; it draws from saved project data only, so never invent numbers, and after the chart appears describe what it shows in 1-3 sentences using only the returned summary."
 }

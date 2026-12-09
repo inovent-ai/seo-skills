@@ -9,6 +9,10 @@ description: Turn an approved content brief into an internal article draft in In
 
 Use when the user explicitly requests an article draft or asks to generate from an approved brief. Confirm one project with `list_projects`, exact project ID, approved `brief_id`, and current brief version. Do not create or revise the brief without a separate explicit request.
 
+## Your AI or SEO Cloud AI
+
+Write the article with your own model by default. SEO Cloud AI is off for MCP clients unless an organization admin turns it on in Settings > MCP, and SEO.Ai MCP never includes it. To draft with your own AI: run step 3 to create the linked draft, read the brief and `get_article_evidence`, write the article, and save it with `edit_article_draft` using the latest `expected_version`. Cite only sources you actually used and never claim SEO Cloud validated your draft. Use `run_article_operation` (steps 4–5) only when the user asks for SEO Cloud's research pipeline and the tool is available; if it returns `MCP_MANAGED_AI_DISABLED` or `MCP_PLAN_AI_UNAVAILABLE`, write the draft yourself instead of retrying.
+
 ## Preflight and bounded workflow
 
 1. Follow every `list_projects` continuation needed to resolve the exact project; then call `get_capabilities`. Complete the server's `get_project_context` discovery and checklist pagination before project work. Reuse its durable plan; if discovery confirms none exists, use `upsert_project_plan` as directed by the server, with a stable `request_id` and the user's objective. Respect human review holds and keep attempted/completed work intact. Missing write access or required capabilities is a blocker, not permission to bypass the plan.

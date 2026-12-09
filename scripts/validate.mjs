@@ -20,6 +20,10 @@ const claudeMarket = await json('.claude-plugin/marketplace.json');
 const codexMarket = await json('.agents/plugins/marketplace.json');
 const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
 
+const rootLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
+if (!/Proprietary License/.test(rootLicense)) fail('Root LICENSE must be the Inovent.AI proprietary license.');
+if (rootLicense !== await readFile(path.join(plugin, 'LICENSE'), 'utf8').catch(() => '')) fail('plugins/inovent-ai-seo-cloud/LICENSE must match the root LICENSE.');
+for (const manifest of [claude, codex]) if (manifest.license !== 'Proprietary') fail('Plugin manifests must declare license Proprietary.');
 if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
 if (claude.version !== codex.version) fail('Claude and Codex plugin versions differ.');
 for (const market of [claudeMarket, codexMarket]) {
@@ -32,6 +36,15 @@ const server = mcp.mcpServers?.['inovent-ai-seo-cloud'];
 if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-ai-seo-cloud server.');
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
+}
+// The Claude directory scanner reads image bytes as text and refuses files whose compressed
+// data happens to spell a download-and-run command. Re-export (for example at another
+// compression level) until this passes.
+const shellPattern = /(curl|wget|iwr|irm|iex|bash|powershell|invoke-|\|\s*(ba|z)?sh\b|\bsh\s+-c|chmod|\/bin\/)/i;
+for (const rel of ['.claude-plugin/icon.png', 'assets/icon.png', 'assets/logo.png']) {
+  const bytes = await readFile(path.join(plugin, rel)).catch(() => null);
+  const hit = bytes?.toString('latin1').match(shellPattern);
+  if (hit) fail(`${rel} contains bytes that read as a shell command (${JSON.stringify(hit[0])}); re-export it.`);
 }
 for (const url of [claude.privacyPolicyUrl, claude.termsOfServiceUrl, codex.interface?.privacyPolicyURL, codex.interface?.termsOfServiceURL]) {
   if (!url?.startsWith('https://')) fail(`Policy URL must be https: ${url}`);
