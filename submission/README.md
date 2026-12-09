@@ -36,7 +36,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 |---|---|
 | Server URL | `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP) |
 | Name (≤100) | Inovent.Ai SEO Cloud |
-| One-liner (≤200) | Audit, research and plan SEO from your Inovent.Ai SEO Cloud projects, with every action recorded on a durable agent plan. |
+| One-liner (≤200) | Run technical audits, keyword research, competitor analysis, rank tracking, local SEO and content workflows from your Inovent.Ai SEO Cloud projects. |
 | Categories | Marketing, Productivity |
 | Documentation | https://github.com/inovent-ai/seo-skills/blob/main/plugins/inovent-ai-seo-cloud/README.md |
 | Privacy policy | https://seo.inovent.ai/privacy |
@@ -45,11 +45,28 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 | Icon | `plugins/inovent-ai-seo-cloud/assets/icon.png` (1024×1024) |
 | Auth | OAuth 2.0 via Clerk; scopes `openid user:org:read seo:read` (default) + `seo:write` (opt-in) |
 
-Description (≤2,000):
+Description (≤2,000). Paste the text below; each line starting with "- " is one workflow.
 
-> Inovent.Ai SEO Cloud connects Claude to your SEO workspace. Review technical audits with crawl coverage, research and cluster keywords, compare against confirmed competitors, track rankings, check AI visibility, manage local SEO and App Store optimization, turn approved briefs into article drafts, and prepare evidence-grounded reports.
+> Inovent.Ai SEO Cloud brings your SEO workspace into Claude. Ask in plain language and Claude works from your saved project data.
 >
-> Every session starts by reading the project's durable Agent plan, so work done by Claude, other agents and your team stays in one shared checklist with outcomes and next actions. Read access is the default. Changes require the `seo:write` scope and a project role that allows them. Metered operations such as keyword research, audits and article generation run only on explicit request, against your plan's server-enforced quota. Nothing is published automatically: articles stay internal drafts and publishing creates CMS drafts only.
+> What you can do:
+> - Technical audits: crawl your site, review prioritized issues with affected URLs and PageSpeed results, and compare audits to confirm fixes.
+> - Keyword research: find opportunities with volume, difficulty and trends, generate ideas, and build keyword lists.
+> - Topic clusters: group keywords into topics, spot coverage gaps and create content briefs.
+> - Competitor analysis: discover competitors, see the keywords they rank for and find the gaps you can win.
+> - Rank tracking: capture rankings, compare with competitors and set tracking schedules.
+> - Content: turn approved briefs into cited article drafts, plan your content calendar and send drafts to your CMS.
+> - Traffic: review Google Search Console and Analytics trends by page and query.
+> - Opportunities: scan your keyword and Search Console data for quick-win opportunities.
+> - Backlinks: monitor referring domains and find and verify link-building prospects.
+> - Local SEO: check Google Business Profile reviews, posts and performance, manage citations and map local rankings with geo-grids.
+> - AI visibility: track how often AI assistants mention your brand.
+> - App Store optimization: research keywords, audit listings and draft improvements for Apple and Google Play.
+> - Reports: produce evidence-grounded SEO reports and decision summaries.
+>
+> Every session reads the project's shared Agent plan, so Claude, other agents and your team work from one checklist with outcomes and next steps.
+>
+> Built-in safeguards: access is read-only by default. Changes need write permission and a project role that allows them. Paid research, audits and article generation run only when you ask, within your plan's quota. Nothing is published automatically: articles stay drafts for human review.
 
 Test step: run every tool via MCP Inspector or as a custom connector in Claude, e.g. `npx @modelcontextprotocol/inspector --cli https://seocloud.inovent.ai/api/mcp --transport http --method tools/list` with a token.
 
