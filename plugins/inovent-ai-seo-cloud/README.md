@@ -53,7 +53,7 @@ Reading saved project evidence sends nothing to third parties. A skill sends dat
 | `inovent-content-draft` | Perplexity; SEO Cloud's AI provider | Generating a draft sends the brief, keywords and business context for research and writing. |
 | `inovent-seo-report` | SEO Cloud's AI provider | Narrative and decision reports send summarized project evidence (audit, keyword, traffic and backlink figures). Reading saved reports sends nothing. |
 
-**SEO Cloud's AI provider** is the model service SEO Cloud uses for AI generation. It is currently OpenAI, and Inovent.Ai may route requests to Microsoft Azure AI Foundry, Google Gemini, Anthropic or Perplexity. See the [privacy policy](https://seo.inovent.ai/privacy) for how each provider handles data.
+**SEO Cloud's AI provider** is the model service SEO Cloud uses for AI generation. It is currently OpenAI, and Inovent.Ai may route requests to Microsoft Azure AI Foundry, Google Gemini, Anthropic, Perplexity or xAI. See the [privacy policy](https://seo.inovent.ai/privacy) for how each provider handles data.
 
 ## Links
 
