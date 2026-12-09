@@ -39,6 +39,22 @@ Try: *"List my SEO Cloud projects, then summarize the latest technical audit for
 - Metered operations (keyword research, competitor gap analysis, audits, article generation) run only when you ask, and the server enforces your plan's quota.
 - Generated articles stay internal drafts for human review. Publishing creates CMS drafts only through an explicit request.
 
+## Data and third parties
+
+Reading saved project evidence sends nothing to third parties. A skill sends data to an outside service only when you ask it to start new work. Results always return to the AI app you are using (Claude, ChatGPT or Codex).
+
+| Skill | Third parties | What is sent, and when |
+|---|---|---|
+| `inovent-project-setup` | None | Reads saved project data and business context only. |
+| `inovent-seo-audit` | Your own website; Google PageSpeed Insights | A new audit crawls your site and sends page URLs to PageSpeed Insights. Reviewing a saved audit sends nothing. |
+| `inovent-keyword-research` | DataForSEO; SEO Cloud's AI provider | Keyword research sends your terms, location and language to DataForSEO. AI keyword ideas send your seed topic and business context to the AI provider. Search Console figures come from data already synced. |
+| `inovent-keyword-clustering` | SEO Cloud's AI provider | A cluster proposal sends the selected keywords. Generating briefs sends cluster keywords and project context. |
+| `inovent-competitor-analysis` | DataForSEO | Competitor discovery, ranked-keyword and keyword-gap runs send your domain, competitor domains and target location. |
+| `inovent-content-draft` | Perplexity; SEO Cloud's AI provider | Generating a draft sends the brief, keywords and business context for research and writing. |
+| `inovent-seo-report` | SEO Cloud's AI provider | Narrative and decision reports send summarized project evidence (audit, keyword, traffic and backlink figures). Reading saved reports sends nothing. |
+
+**SEO Cloud's AI provider** is the model service SEO Cloud uses for AI generation. It is currently OpenAI, and Inovent.Ai may route requests to Microsoft Azure AI Foundry, Google Gemini, Anthropic or Perplexity. See the [privacy policy](https://seo.inovent.ai/privacy) for how each provider handles data.
+
 ## Links
 
 - Privacy policy: https://seo.inovent.ai/privacy
