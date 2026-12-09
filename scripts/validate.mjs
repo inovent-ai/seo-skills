@@ -20,6 +20,10 @@ const claudeMarket = await json('.claude-plugin/marketplace.json');
 const codexMarket = await json('.agents/plugins/marketplace.json');
 const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
 
+const rootLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
+if (!/Proprietary License/.test(rootLicense)) fail('Root LICENSE must be the Inovent.Ai proprietary license.');
+if (rootLicense !== await readFile(path.join(plugin, 'LICENSE'), 'utf8').catch(() => '')) fail('plugins/inovent-ai-seo-cloud/LICENSE must match the root LICENSE.');
+for (const manifest of [claude, codex]) if (manifest.license !== 'Proprietary') fail('Plugin manifests must declare license Proprietary.');
 if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
 if (claude.version !== codex.version) fail('Claude and Codex plugin versions differ.');
 for (const market of [claudeMarket, codexMarket]) {

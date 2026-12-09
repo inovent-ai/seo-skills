@@ -44,3 +44,7 @@ Try: *"List my SEO Cloud projects, then summarize the latest technical audit for
 - Privacy policy: https://seo.inovent.ai/privacy
 - Terms of service: https://seo.inovent.ai/terms
 - Support: https://inovent.ai/contact
+
+## License
+
+Proprietary. Copyright (c) 2026 Inovent.Ai LLC. All rights reserved. Use is permitted only with Inovent.Ai SEO Cloud under the terms in [`LICENSE`](LICENSE).

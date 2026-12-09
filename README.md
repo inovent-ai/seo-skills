@@ -14,7 +14,7 @@ plugins/inovent-ai-seo-cloud/
   skills/<name>/SKILL.md, skill.json       7 skills, copied verbatim from inovent-ai-seo/.agents/skills
   skills/<name>/agents/openai.yaml         Codex skill metadata (generated)
   assets/icon.png, assets/logo.png
-  README.md, SOURCE.json, UPSTREAM.md, THIRD_PARTY_NOTICES.md
+  README.md, LICENSE, SOURCE.json, UPSTREAM.md, THIRD_PARTY_NOTICES.md
 submission/                                What to paste into each submission portal, plus open blockers
 scripts/                                   sync, validate and audit tooling
 ```
@@ -45,3 +45,7 @@ When the skill version changes, bump `version` in both `plugin.json` files and i
 ## Submitting
 
 See [`submission/README.md`](submission/README.md).
+
+## License
+
+Proprietary. Copyright (c) 2026 Inovent.Ai LLC. All rights reserved. See [`LICENSE`](LICENSE). The repository is public so AI clients can install the plugin; that does not grant rights to copy, modify or redistribute it.

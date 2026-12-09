@@ -74,4 +74,4 @@ Reuse the connector fields from section 2. OpenAI review additionally checks:
 
 ## Known open decisions
 
-- **Repository license.** `LICENSE` is the Unlicense (public domain), but every skill's `provenance.license` is `Proprietary` and the plugin manifests say `Proprietary`. Decide which applies before the repo is public. The directory will read `LICENSE`.
+- None. The repository and plugin use the proprietary license in `LICENSE`.

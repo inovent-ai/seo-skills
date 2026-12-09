@@ -1,24 +1,60 @@
-This is free and unencumbered software released into the public domain.
+Inovent.Ai SEO Cloud Plugin and Skills
+Proprietary License
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+Copyright (c) 2026 Inovent.Ai LLC. All rights reserved.
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+This repository, including its skills, skill metadata, plugin manifests,
+configuration, scripts, documentation, icons and other assets (the
+"Software"), is the proprietary property of Inovent.Ai LLC ("Inovent.Ai")
+and is protected by copyright and other intellectual property laws. The
+Software is licensed, not sold.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+1. Limited license. Subject to your compliance with this license and with
+   the Inovent.Ai Terms of Service (https://seo.inovent.ai/terms), Inovent.Ai
+   grants you a limited, non-exclusive, non-transferable, non-sublicensable,
+   revocable license to download, install and use the unmodified Software
+   through a supported AI client (such as Claude, Claude Code, ChatGPT or
+   Codex), solely to access Inovent.Ai SEO Cloud for your personal or
+   internal business purposes, including providing SEO services to your
+   clients.
 
-For more information, please refer to <https://unlicense.org>
+2. Restrictions. Except as expressly permitted above, you may not:
+   (a) copy, modify, translate, adapt or create derivative works of the
+       Software;
+   (b) sell, resell, sublicense, distribute, publish, host or otherwise make
+       the Software available to third parties, including through another
+       plugin marketplace, skill registry or package repository;
+   (c) use the Software, or any part of it, with any product or service
+       other than Inovent.Ai SEO Cloud, or to build a competing product or
+       service;
+   (d) remove or alter any proprietary notice in the Software.
+   Public visibility of this repository does not grant any right beyond
+   those stated in this license.
+
+3. Ownership. Inovent.Ai and its licensors retain all right, title and
+   interest in the Software. No rights are granted by implication or
+   estoppel. You retain ownership of your own content and data processed
+   through Inovent.Ai SEO Cloud, as described in the Terms of Service and
+   Privacy Policy (https://seo.inovent.ai/privacy).
+
+4. Feedback. If you submit suggestions or contributions, you grant
+   Inovent.Ai a perpetual, irrevocable, royalty-free license to use them
+   without obligation to you.
+
+5. Termination. This license terminates automatically if you breach it or
+   if your right to use Inovent.Ai SEO Cloud ends. On termination you must
+   stop using and delete the Software.
+
+6. Disclaimer. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. AI OUTPUTS
+   PRODUCED WHILE USING THE SOFTWARE MUST BE REVIEWED BY A QUALIFIED HUMAN
+   BEFORE THEY ARE RELIED ON OR PUBLISHED.
+
+7. Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY LAW,
+   INOVENT.AI SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+   CONSEQUENTIAL OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, DATA OR
+   GOODWILL, ARISING FROM OR RELATED TO THE SOFTWARE. Your use of Inovent.Ai
+   SEO Cloud itself is governed by the Terms of Service.
+
+Questions about this license: legal@inovent.ai
