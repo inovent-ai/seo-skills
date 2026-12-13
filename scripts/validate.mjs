@@ -41,7 +41,7 @@ for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.
 // data happens to spell a download-and-run command. Re-export (for example at another
 // compression level) until this passes.
 const shellPattern = /(curl|wget|iwr|irm|iex|bash|powershell|invoke-|\|\s*(ba|z)?sh\b|\bsh\s+-c|chmod|\/bin\/)/i;
-for (const rel of ['.claude-plugin/icon.png', 'assets/icon.png', 'assets/logo.png']) {
+for (const rel of ['.claude-plugin/icon.png']) {
   const bytes = await readFile(path.join(plugin, rel)).catch(() => null);
   const hit = bytes?.toString('latin1').match(shellPattern);
   if (hit) fail(`${rel} contains bytes that read as a shell command (${JSON.stringify(hit[0])}); re-export it.`);

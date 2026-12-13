@@ -42,7 +42,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
 | Privacy policy | https://seo.inovent.ai/privacy |
 | Terms | https://seo.inovent.ai/terms |
 | Support | https://inovent.ai/contact |
-| Icon | `plugins/inovent-ai-seo-cloud/.claude-plugin/icon.png` (1024×1024; Codex uses the same image at `assets/icon.png`) |
+| Icon | `plugins/inovent-ai-seo-cloud/.claude-plugin/icon.png` (1024×1024; Codex uses the same file as its icon and logo) |
 | Auth | OAuth 2.0 via Clerk; scopes `openid user:org:read seo:read` (default) + `seo:write` (opt-in) |
 
 Description (≤2,000). Paste the text below; each line starting with "- " is one workflow.
@@ -80,7 +80,7 @@ Escalations: mcp-review@anthropic.com. Client-credential changes: directory@anth
 - Marketplace for self-distribution: `.agents/plugins/marketplace.json`.
 - Per-skill Codex metadata: `skills/*/agents/openai.yaml` (generated, declares the MCP dependency).
 - **Note:** OpenAI's developer docs were not reachable from the build environment. The manifest follows the documented Codex plugin format as known at authoring time. Before submitting, compare it with https://developers.openai.com/codex/plugins/build and install it locally in Codex to confirm the skills and MCP server load.
-- Screenshots: `interface.screenshots` is empty. Add 2–3 PNGs to `assets/` and list them before submission.
+- Screenshots: `interface.screenshots` is empty. Add 2–3 PNGs and list them before submission. Keep screenshots outside the plugin folder (for example, upload them in the OpenAI portal) unless Codex requires them in the manifest; the Claude directory flags images the Claude plugin doesn't use.
 
 ## 4. ChatGPT app
 
