@@ -36,11 +36,17 @@ Install in Codex: add this repository as a plugin marketplace (`codex plugin mar
 
 Try: *"List my SEO Cloud projects, then summarize the latest technical audit for the one I choose."*
 
-## Safety and costs
+## What the SEO Cloud server's tools can do
 
-- Reading saved evidence never starts crawls, syncs or provider queries.
-- Metered operations (keyword research, competitor gap analysis, audits, article generation) run only when you ask, and the server enforces your plan's quota.
-- Generated articles stay internal drafts for human review. Publishing creates CMS drafts only through an explicit request.
+The plugin connects to the SEO Cloud MCP server, which provides about 220 tools. Most of them only read your saved project data. These tools can change things outside the conversation:
+
+- **Publish to your website.** If you have connected a CMS (WordPress, Ghost, Webflow or Shopify) in SEO Cloud, `publish_article` sends an approved article to it as a draft post, and `update_publication` updates that draft. `unpublish_article` moves a post that is live on your site back to draft, which takes it off your site. Nothing is published live automatically: you publish the draft in your CMS yourself.
+- **Delete and remove.** `delete_ai_visibility_prompt` deletes a saved AI Visibility prompt, `delete_watched_local_profile` deletes a watched Google business listing, and `remove_keywords_from_list` removes keywords from a keyword list. `cancel_job`, `cancel_rank_snapshot`, `cancel_geo_grid` and `autopilot_run_cancel` stop work that is running. Other write tools can overwrite saved project records: article drafts, App Store listing drafts, cluster assignments, keyword and tracking settings, business details, schedules and the project plan. No tool deletes a project, your account or anything on your website.
+- **Spend your plan's credits.** No tool buys anything, adds a payment method or changes your subscription. But metered tools use the research credits and quota in your SEO Cloud plan each time they run: keyword research, competitor analysis, technical audits, rank snapshots, geo-grid scans, Google Places lookups and watched-listing refreshes, backlink syncs, link-gap discovery and prospect verification, AI Visibility runs, App Store research and, where SEO Cloud AI is enabled, article and cluster generation. Saving a rank-tracking, geo-grid, AI Visibility, App Store monitoring or Autopilot schedule keeps using credits on that schedule until you pause it.
+- **Send.** No tool sends email, messages or link-building outreach, posts to Google Business Profile, replies to reviews or submits App Store listings. Publishing to your connected CMS is the only thing the server sends outside SEO Cloud on your behalf.
+- **Change access.** No tool adds or removes users, changes roles, creates API keys, connects or disconnects accounts, or changes billing. Write tools work only with the `seo:write` scope, which you grant when you sign in, and a project role that allows the change. Owner and admin settings, such as automatic calendar drafts and Autopilot Act mode, still need an owner or admin.
+
+The skills ask before running metered work, and they publish or delete only when you ask them to.
 
 ## Data and third parties
 
