@@ -2,8 +2,8 @@
 interface:
   display_name: "Inovent.AI Content Draft"
   short_description: "Turn an approved content brief into an internal article draft in Inovent.AI SEO Cloud and report its evidence, citations and validation status, without publishing."
-  icon_small: "../../assets/icon.png"
-  icon_large: "../../assets/icon.png"
+  icon_small: "../../.claude-plugin/icon.png"
+  icon_large: "../../.claude-plugin/icon.png"
   brand_color: "#1D4ED8"
   default_prompt: "draft an SEO article"
 dependencies:
