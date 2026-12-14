@@ -1,15 +1,15 @@
 # Submission guide
 
-There are four separate listings. Plugins and connectors are reviewed separately on both platforms.
+Claude has separate plugin and connector listings. OpenAI Platform accepts the plugin package and configures the bundled MCP server in the same dashboard.
 
 | # | Listing | Where | Artifact | Status |
 |---|---|---|---|---|
 | 1 | Claude plugin | https://claude.ai/directory/manage → Submit new → Plugin | `plugins/inovent-ai-seo-cloud` (this repo) | Ready: `claude plugin validate --strict` and `--profile directory` pass |
 | 2 | Claude connector (remote MCP) | https://claude.ai/directory/manage → Submit new → MCP connector | `https://seocloud.inovent.ai/api/mcp` | **Blocked** on the OAuth client (below); tool annotations are fixed but must be deployed |
-| 3 | Codex plugin | OpenAI plugin directory | `plugins/inovent-ai-seo-cloud` (this repo) | Ready to test; verify manifest fields against current Codex docs (see note) |
-| 4 | ChatGPT app (MCP connector) | OpenAI Platform → Apps submission | `https://seocloud.inovent.ai/api/mcp` | **Blocked** on the same server items |
+| 3 | Codex plugin | OpenAI Platform → Plugins | `plugins/inovent-ai-seo-cloud` (this repo) | Test the bundled OAuth connection in the dashboard before submitting |
+| 4 | ChatGPT app (MCP connector) | OpenAI Platform → Plugins → MCP setup | Bundled server in `.mcp.json` | Dashboard setup and OAuth smoke test required |
 
-Pair the plugin with its connector in each portal once both are listed. The plugin also works on its own: its `.mcp.json` connects users straight to the server.
+Pair the Claude listings once both are available. The plugin package declares its remote server in `.mcp.json`.
 
 ## Blockers to fix before connector review (server side, inovent-ai-seo)
 
@@ -18,7 +18,7 @@ Pair the plugin with its connector in each portal once both are listed. The plug
    - Anthropic-held credentials (`oauth_anthropic_creds`): create a **confidential** Clerk OAuth app with redirect URI `https://claude.ai/api/mcp/auth_callback` and enter its client ID/secret in the portal's *How users authenticate → OAuth sign-in* card. Never put the secret in this repo or in email.
    - Or enable CIMD/DCR on the authorization server. Both are supported by default on Claude.
    - Claude Code uses a loopback redirect (`http://localhost:<any port>/callback`, also `127.0.0.1`) and its own CIMD (`https://claude.ai/oauth/claude-code-client-metadata`). The authorization server must accept any loopback port.
-   - ChatGPT needs its own registered redirect URI (currently `https://chatgpt.com/connector_platform_oauth_redirect`; confirm in the Apps SDK auth docs) or DCR/CIMD.
+   - The production ChatGPT client uses the registered callback `https://chatgpt.com/connector_platform_oauth_redirect`. Use the exact callback shown in OpenAI Platform if it differs.
 3. **Discovery checks** (verify on production): unauthenticated `POST /api/mcp` returns `401` with `WWW-Authenticate: Bearer resource_metadata="https://seocloud.inovent.ai/.well-known/oauth-protected-resource/api/mcp"`, the metadata `resource` equals `https://seocloud.inovent.ai/api/mcp` exactly, the authorization server supports PKCE `S256`, refresh failures return `invalid_grant`, and the Cloudflare edge allows Anthropic's egress range `160.79.104.0/21`.
 4. **Reviewer test account.** Verified review and OpenAI review need a sandbox tenant with a sample WEB project (completed audit, saved keywords, competitors, an approved brief). Send access through the portal, not in this repo.
 
@@ -79,15 +79,17 @@ Escalations: mcp-review@anthropic.com. Client-credential changes: directory@anth
 - Manifest: `plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json` (includes the `interface` block for the directory card: display name, descriptions, developer, category, capabilities, website/privacy/terms URLs, default prompts, brand color, icon and logo).
 - Marketplace for self-distribution: `.agents/plugins/marketplace.json`.
 - Per-skill Codex metadata: `skills/*/agents/openai.yaml` (generated, declares the MCP dependency).
-- **Note:** OpenAI's developer docs were not reachable from the build environment. The manifest follows the documented Codex plugin format as known at authoring time. Before submitting, compare it with https://developers.openai.com/codex/plugins/build and install it locally in Codex to confirm the skills and MCP server load.
+- The Codex manifest points to the bundled `.mcp.json`. Its OpenAI OAuth settings declare the production Clerk authorization and token endpoints, the registered ChatGPT client ID, and the three default read scopes. For manual desktop connections and opt-in write access, use [SEO Cloud MCP settings](https://seocloud.inovent.ai/settings/mcp).
 - Screenshots: `interface.screenshots` is empty. Add 2–3 PNGs and list them before submission. Keep screenshots outside the plugin folder (for example, upload them in the OpenAI portal) unless Codex requires them in the manifest; the Claude directory flags images the Claude plugin doesn't use.
 
 ## 4. ChatGPT app
 
-Reuse the connector fields from section 2. OpenAI review additionally checks:
+Upload the plugin package in [OpenAI Platform → Plugins](https://platform.openai.com/plugins). In MCP setup, enter the registered ChatGPT client secret in the dashboard. Complete the OAuth flow with a review tenant and confirm that `list_projects` returns its authorized projects. The ZIP contains only the public client ID.
+
+OpenAI review additionally checks:
 
 - `readOnlyHint`, `destructiveHint` and `openWorldHint` on every tool (done; ships with blocker 1's deploy).
-- OAuth that ChatGPT can complete (blocker 2).
+- OAuth sign-in, organization consent and project listing through the dashboard connection.
 - Privacy policy, terms, support contact, a verified organization, and test credentials for reviewers (blocker 4).
 - Tool descriptions that do not instruct the model to call other tools or override behaviour. Some current descriptions direct call order (for example, `list_projects` says "Call get_capabilities, then…", and the server instructions prescribe a session order). Expect reviewer questions; move sequencing guidance into the skills where possible.
 

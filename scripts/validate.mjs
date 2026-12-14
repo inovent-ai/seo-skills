@@ -33,7 +33,28 @@ for (const market of [claudeMarket, codexMarket]) {
 const claudeEntry = claudeMarket.plugins.find((p) => p.name === claude.name);
 if (claudeEntry && claudeEntry.version !== claude.version) fail('Claude marketplace version differs from plugin.json.');
 const server = mcp.mcpServers?.['inovent-ai-seo-cloud'];
-if (!server?.url?.startsWith('https://')) fail('.mcp.json must declare an https inovent-ai-seo-cloud server.');
+if (codex.mcpServers !== './.mcp.json' || server?.type !== 'http' || server.url !== 'https://seocloud.inovent.ai/api/mcp') {
+  fail('Codex must reference the shared .mcp.json with the production HTTP server.');
+}
+const oauth = server?.extensions?.['com.openai']?.auth;
+if (oauth?.type !== 'oauth'
+  || oauth.authorizationUrl !== 'https://clerk.inovent.ai/oauth/authorize'
+  || oauth.tokenUrl !== 'https://clerk.inovent.ai/oauth/token') {
+  fail('Declare required OAuth with the production Clerk authorization and token URLs.');
+}
+const client = oauth?.client;
+if (client?.mode !== 'provided' || !/^[A-Za-z0-9]+$/.test(client.clientId ?? '')
+  || client.tokenEndpointAuthMethod !== 'client_secret_basic') {
+  fail('Use the registered ChatGPT OAuth client ID with client_secret_basic.');
+}
+const readScopes = ['openid', 'seo:read', 'user:org:read'];
+if (JSON.stringify([...(oauth?.defaultScopes ?? [])].sort()) !== JSON.stringify(readScopes)
+  || (oauth?.baseScopes ?? []).some((scope) => !readScopes.includes(scope))) {
+  fail('The bundled OAuth connection must request only the three read scopes.');
+}
+if (Object.keys(server?.headers ?? {}).length || /"(?:client_?secret|bearer_?token|api_?key)"\s*:/i.test(JSON.stringify(server ?? {}))) {
+  fail('Keep OAuth secrets and fixed credentials out of the MCP manifest.');
+}
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
 }

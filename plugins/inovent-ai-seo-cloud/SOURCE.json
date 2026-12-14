@@ -5,82 +5,82 @@
   "skills": [
     {
       "name": "ai-visibility",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "1f5f8c395b30252dd7c7d22654829e0bdb3f399d815c3e7bbee61110633d61de",
-        "skill.json": "55e481c0371db2da7beed7aa7360459a52261b4e8076fb11eca9639c0e39d592"
+        "skill.json": "5beaaa44a141304c48e80975169e4d7392c4296b0e1e639f85b2a2884f9c6335"
       }
     },
     {
       "name": "backlinks",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "39cd4e3421466855d45e5a512150424156844243f73f8f7c03a654ad4cba6e3d",
-        "skill.json": "4289ccf4036af0e7c93904321b18a6f2ee79017a8b4db3f3d69aca146e7eeca7"
+        "skill.json": "e6a0718be2c7eaf9390a7e43435f427c1b5fd5754727556948e4a5fc17d341c2"
       }
     },
     {
       "name": "competitor-analysis",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "d5f616b88420b7215cd390b31ecd0bc222a8759ef75d7048b2ab2bf9df7c0487",
-        "skill.json": "68884cc8de7fed88f70e3220a39c5d717949bbb1598f076aebeb9a646a83eac1"
+        "skill.json": "d65939c104569fc32614fff214538dfdbc0cee662ea0afa2ff83bda24b70a8d8"
       }
     },
     {
       "name": "content-draft",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "72fafaa6e3f27a8fe71e2512f93bf0c995e261d017e299ab0e7226765c7e56a3",
-        "skill.json": "617acea0c4a8b03c1bb8f78f22c3fae317ac952ee61b40324afc206a12a56fd8"
+        "skill.json": "c5b8079a112e33dc606b16988518ede911847800550d4f481b65ca01847b5bdf"
       }
     },
     {
       "name": "keyword-clustering",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "d4e4e7dc38d58223f01e0a04361ecceebfdd26b08a81227b3b2e6b15adf2cf36",
-        "skill.json": "7bbf7345de8881d99ce961aadd4098846744657f8907a3d2d050af61f01fa172"
+        "skill.json": "aa549e462782c9c716c08934b88da3672fd5ddfa4e2c40cf1744b7f36b2d65e3"
       }
     },
     {
       "name": "keyword-research",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "63ba7e08fa81be3c96c0a36cda94c9b35f0b3c2f71794770ac4f4231e70e2c74",
-        "skill.json": "600f57182de4aad3a73b8fe7a711bb88e350c3afbe213628ba21898abf8970f7"
+        "skill.json": "72690cb196671377b9f4a775fe3448f6881bc7465a62f0cb338a222b1eb40f69"
       }
     },
     {
       "name": "local-seo",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "f7272a86813379f176c2c5dbc101cd3df17a56ff5aed65f083b53dee6093e25e",
-        "skill.json": "8a9c5cfe6c5ec3c4899cf9a4bf4bb814065e8607e7a2306a978d45b282df0424"
+        "skill.json": "ea2f024958fa4c1a3f61f756e5bd524471f51b2eccf0abf5c8a61b1029c1f8a4"
       }
     },
     {
       "name": "project-setup",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "aab4c1b234e304296b2e31271b52c797895c02122e5512536cca29132ab9d510",
-        "skill.json": "2c271c514984d6f3dc620afd55a36255357cb6b75232e075556f2d05de04c790"
+        "skill.json": "36e91e9eabb287ce5676e34482d77726d0a58e2ac0a7619782c5768eb48554be"
       }
     },
     {
       "name": "seo-audit",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "2e74abf2e79a1a6d26b82ac1aa0b8d7e29ad66a4839dec1cacf0c1ac28e1d2f6",
-        "skill.json": "fde9eb5d0ab4b8afb6681d2df81d3e2f97fafb92e19b05a6d0468a09b01bdc97"
+        "skill.json": "d85eae0a6a1081f3a12d4fc9e8e5adc9f43ddd37c9c1b5cac4b471d112cecca3"
       }
     },
     {
       "name": "seo-report",
-      "version": "1.1.3",
+      "version": "1.1.5",
       "files": {
         "SKILL.md": "46728c0a73049812edf50b6624076315db8a25653c92c6f7083af714807c969e",
-        "skill.json": "ce34422b27ae9e607b669ad6524e320bf09da1cfb50d75f7fc650155a1a3744b"
+        "skill.json": "4ba3c6a8cbce9fd0b39270b10acf5b5b32e37f0a4f21a8f331d02b2d78c4d0fb"
       }
     }
   ]

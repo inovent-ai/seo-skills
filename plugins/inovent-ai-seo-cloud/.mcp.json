@@ -2,7 +2,26 @@
   "mcpServers": {
     "inovent-ai-seo-cloud": {
       "type": "http",
-      "url": "https://seocloud.inovent.ai/api/mcp"
+      "url": "https://seocloud.inovent.ai/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://clerk.inovent.ai/oauth/authorize",
+            "tokenUrl": "https://clerk.inovent.ai/oauth/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "r2PITjEPQmsP0Yur",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "defaultScopes": [
+              "openid",
+              "user:org:read",
+              "seo:read"
+            ]
+          }
+        }
+      }
     }
   }
 }
