@@ -19,20 +19,11 @@ Evidence-grounded SEO workflows for [Inovent.AI SEO Cloud](https://seo.inovent.a
 
 MCP server: `https://seocloud.inovent.ai/api/mcp` (Streamable HTTP, OAuth).
 
-## Setup
+## Requirements
 
 1. You need an Inovent.AI SEO Cloud subscription or free trial ([start a free trial](https://seocloud.inovent.ai/start)).
-2. Install the plugin, then sign in when your client prompts for the SEO Cloud connection and choose your tenant during consent.
+2. Sign in when your client prompts for the SEO Cloud connection and choose your tenant during consent.
 3. Read access uses the `openid`, `user:org:read` and `seo:read` scopes. Changes and metered operations also require `seo:write` and a project role that permits them.
-
-Install in Claude Code:
-
-```text
-/plugin marketplace add inovent-ai/seo-skills
-/plugin install inovent-ai-seo-cloud@inovent-ai
-```
-
-Install in Codex: add this repository as a plugin marketplace (`codex plugin marketplace add inovent-ai/seo-skills`), then install **Inovent.AI SEO Cloud** from `/plugins`.
 
 Try: *"List my SEO Cloud projects, then summarize the latest technical audit for the one I choose."*
 

@@ -22,7 +22,7 @@ Generate keyword ideas with your own model by default, then measure them with `r
 5. Use `get_gsc_performance` only when first-party performance is relevant; retain its time window and continuation. Use `get_competitor_analysis` only when requested or material, stating its saved analysis date/coverage. Compare intent, volume/difficulty, and GSC clicks/impressions/position as separate measures; never add or average unlike metrics.
 6. If the user explicitly asks to save selected terms, confirm the exact selection, checkpoint a separate planned step, and call `save_research_keywords` directly with the completed `job_id` and at most 100 selected terms. This adapter is not in the plan executor's action allowlist, so do not try to wrap it in `execute_project_plan_step`. Verify selected records with `get_keywords` and checkpoint the returned evidence; never save terms implicitly.
 
-Do not call saved metrics fresh market research. Do not claim locale, current demand, or provider-derived estimates unless the source returns them. A durable plan records intent and results but does not grant permission, reserve quota, or prove a research outcome. Never use `allowed-tools` as authorization.
+Do not call saved metrics fresh market research. Do not claim locale, current demand, or provider-derived estimates unless the source returns them. A durable plan records intent and results but does not grant permission, reserve quota, or prove a research outcome. Never treat a tool listed in this skill as authorization.
 
 ## Recovery and output
 

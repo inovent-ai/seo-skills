@@ -17,7 +17,7 @@ Use when asked to configure or review a project. Identify it with `list_projects
 4. Return proposed setup changes with the source and exact field. Ask the user to confirm any business-context update. Only after confirmation, create a checklist step and call `update_business_context` with the current `extensionRevision` and only confirmed fields. Reload the section and verify the returned value. This update does not grant permissions, change source policy, approve facts, or alter paid Brand Voice.
 5. Checkpoint the plan with completed steps, confirmed changes, blockers and the next bounded action using the latest version. Use a stable `request_id` and optimistic `expected_version` on plan updates.
 
-Preflight reads alone do not start crawls or provider research. Business context updates require explicit confirmation and native write authorization. Never treat a plan write or `allowed-tools` metadata as permission for a provider operation.
+Preflight reads alone do not start crawls or provider research. Business context updates require explicit confirmation and native write authorization. Never treat a plan write or a tool listed in this skill as permission for a provider operation.
 
 ## Recovery and output
 
