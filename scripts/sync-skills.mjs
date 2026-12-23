@@ -46,8 +46,6 @@ for (const upstreamName of names) {
     'interface:',
     `  display_name: ${yamlString(`Inovent.AI ${title}`)}`,
     `  short_description: ${yamlString(meta.description.split(' Use when ')[0])}`,
-    '  icon_small: "../../.claude-plugin/icon.png"',
-    '  icon_large: "../../.claude-plugin/icon.png"',
     '  brand_color: "#1D4ED8"',
     `  default_prompt: ${yamlString(meta.triggers?.[0] ?? meta.description)}`,
     'dependencies:',

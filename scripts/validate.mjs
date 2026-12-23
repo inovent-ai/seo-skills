@@ -72,8 +72,20 @@ for (const entry of [server, openaiServer]) {
     fail('Keep OAuth secrets and fixed credentials out of the MCP manifests.');
   }
 }
-for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
-  if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
+if (claude.icon && !(await exists(path.join(plugin, claude.icon)))) fail(`Missing asset ${claude.icon}.`);
+// The Claude directory accepts no image or font except the icon, and refuses the icon too if any
+// text other than plugin.json's `icon` field names an image file.
+const mediaFile = /\.(?:png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)\b/i;
+for (const entry of await readdir(plugin, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const file = path.join(entry.parentPath, entry.name), rel = path.relative(plugin, file);
+  if (mediaFile.test(entry.name)) {
+    if (rel !== path.normalize(claude.icon ?? '')) fail(`${rel}: the Claude directory accepts no image or font except the icon.`);
+    continue;
+  }
+  const text = rel === path.join('.claude-plugin', 'plugin.json')
+    ? JSON.stringify({ ...claude, icon: undefined }) : await readFile(file, 'utf8');
+  if (mediaFile.test(text)) fail(`${rel} names an image or font file; scripts/build-openai-zip.mjs adds the icon paths OpenAI needs.`);
 }
 // The Claude directory scanner reads image bytes as text and refuses files whose compressed
 // data happens to spell a download-and-run command. Re-export (for example at another
