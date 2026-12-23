@@ -38,7 +38,7 @@ A schema-valid generation argument shape is shown below. Replace example IDs, re
 }
 ```
 
-Generation is a metered, stateful operation. The server decides applicable trial or paid allowance and admission. Failed attempts do not count toward the trial generation allowance; do not infer provider-cost settlement from this skill. Never loop, retry after an unknown dispatch outcome, or start another job just because a client timed out. Reconcile its retained job and action identity first. This skill cannot publish: generated articles remain internal drafts for human review. These MCP methods enforce tenant/project authorization and server entitlements; `allowed-tools` metadata is not authorization.
+Generation is a metered, stateful operation. The server decides applicable trial or paid allowance and admission. Failed attempts do not count toward the trial generation allowance; do not infer provider-cost settlement from this skill. Never loop, retry after an unknown dispatch outcome, or start another job just because a client timed out. Reconcile its retained job and action identity first. This skill cannot publish: generated articles remain internal drafts for human review. These MCP methods enforce tenant/project authorization and server entitlements; listing a tool in this skill is not authorization.
 
 ## Persistence, recovery, and output
 

@@ -1,0 +1,87 @@
+{
+  "repository": "inovent-ai/inovent-ai-seo",
+  "path": ".agents/skills",
+  "revision": "10cec1acf78783cc235c67dc92b5fb6e203bba33",
+  "skills": [
+    {
+      "name": "ai-visibility",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "1f5f8c395b30252dd7c7d22654829e0bdb3f399d815c3e7bbee61110633d61de",
+        "skill.json": "ee0a7cc8fb0b9a593f8be08cdfe88cc1e01ba19dc06beaa3ac83fce9eded825f"
+      }
+    },
+    {
+      "name": "backlinks",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "39cd4e3421466855d45e5a512150424156844243f73f8f7c03a654ad4cba6e3d",
+        "skill.json": "ad5aec1e6d125044bb01ea642a485379f7d160edcd25557935c66930c41c069d"
+      }
+    },
+    {
+      "name": "competitor-analysis",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "d5f616b88420b7215cd390b31ecd0bc222a8759ef75d7048b2ab2bf9df7c0487",
+        "skill.json": "1302b3c976792ec042afe1a765e4c2c9a572b49b6badaefeae0a3ddf02bd39ee"
+      }
+    },
+    {
+      "name": "content-draft",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "3ba4047e5ca957856f2d3a8eec0aa3a5fd1be1b76fc4734974df0e87019bba95",
+        "skill.json": "1f1cc6607c32cb5604e4f28ed2a18979de8d24dfd8c57ba50b0612723e75d8fd"
+      }
+    },
+    {
+      "name": "keyword-clustering",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "d4e4e7dc38d58223f01e0a04361ecceebfdd26b08a81227b3b2e6b15adf2cf36",
+        "skill.json": "d7f1cb471c645ae2e0e6e2d491b2e8e9118304b453f203204c3389bf9c419833"
+      }
+    },
+    {
+      "name": "keyword-research",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "63d5f6d8f31e7360f6010b4c8160d1dbfedbd3677315b423c6012925077b83e4",
+        "skill.json": "527aa022c921842d642677ad9e89f0cf68cb5c21c610479d15fbe741224cb36b"
+      }
+    },
+    {
+      "name": "local-seo",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "f7272a86813379f176c2c5dbc101cd3df17a56ff5aed65f083b53dee6093e25e",
+        "skill.json": "f841c22b2606d41dbd5821f84ca4ae3cba64f004a229ef1c0ae9b8ed933babfb"
+      }
+    },
+    {
+      "name": "project-setup",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "ce79fc15c3322dbfc92ca907de38b783e01ce4c9a8d4673a89a64d4b14b3d6db",
+        "skill.json": "bdc2312f4294d7ad1020c2d72c093b8a020928bbc06a0a1c0e63c2073f6f3b23"
+      }
+    },
+    {
+      "name": "seo-audit",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "cea2683eeb3af7d3cadeedfba03bced765c437fa91b9c860af003d8acd77024b",
+        "skill.json": "912da075b57057ecbe3dd96d0fec5b6371e406773d461b2f8d21b53ebac301de"
+      }
+    },
+    {
+      "name": "seo-report",
+      "version": "1.1.8",
+      "files": {
+        "SKILL.md": "46728c0a73049812edf50b6624076315db8a25653c92c6f7083af714807c969e",
+        "skill.json": "c19decaed4c8691b8e20174fecdb60cd4abfc567d73acd3153294cb90223a589"
+      }
+    }
+  ]
+}

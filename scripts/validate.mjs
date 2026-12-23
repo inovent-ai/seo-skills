@@ -14,17 +14,20 @@ const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'u
 const exists = (file) => access(file).then(() => true, () => false);
 
 const claude = await json('plugins/inovent-ai-seo-cloud/.claude-plugin/plugin.json');
-const codex = await json('plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json');
+const codex = await json('openai/.codex-plugin/plugin.json');
 const mcp = await json('plugins/inovent-ai-seo-cloud/.mcp.json');
-const openaiMcp = await json('submission/openai.mcp.json');
+const openaiMcp = await json('openai/.mcp.json');
 const claudeMarket = await json('.claude-plugin/marketplace.json');
 const codexMarket = await json('.agents/plugins/marketplace.json');
-const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
+const source = await json('skills-source.json');
 
 const rootLicense = await readFile(path.join(root, 'LICENSE'), 'utf8');
 if (!/Proprietary License/.test(rootLicense)) fail('Root LICENSE must be the Inovent.AI proprietary license.');
 if (rootLicense !== await readFile(path.join(plugin, 'LICENSE'), 'utf8').catch(() => '')) fail('plugins/inovent-ai-seo-cloud/LICENSE must match the root LICENSE.');
 for (const manifest of [claude, codex]) if (manifest.license !== 'Proprietary') fail('Plugin manifests must declare license Proprietary.');
+for (const rel of [codex.interface?.composerIcon, codex.interface?.logo]) {
+  if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
+}
 if (claude.name !== codex.name) fail('Claude and Codex plugin names differ.');
 if (claude.version !== codex.version) fail('Claude and Codex plugin versions differ.');
 for (const market of [claudeMarket, codexMarket]) {
@@ -48,9 +51,9 @@ for (const [name, entry] of Object.entries(mcp.mcpServers ?? {})) {
   only(`.mcp.json ${name}`, entry, ['type', 'url', 'headers', 'timeout', 'alwaysLoad', 'oauth', 'name', 'title', 'displayName', 'description']);
   only(`.mcp.json ${name}.oauth`, entry.oauth, ['clientId', 'callbackPort', 'authServerMetadataUrl', 'scopes']);
 }
-// OpenAI's sign-in settings live outside the plugin folder; scripts/build-openai-zip.mjs adds them to the OpenAI ZIP.
+// Everything only OpenAI reads lives in openai/; scripts/build-openai-zip.mjs adds it to the OpenAI ZIP.
 const openaiServer = openaiMcp.mcpServers?.['inovent-ai-seo-cloud'];
-if (openaiServer?.type !== server?.type || openaiServer?.url !== server?.url) fail('submission/openai.mcp.json must declare the same server as .mcp.json.');
+if (openaiServer?.type !== server?.type || openaiServer?.url !== server?.url) fail('openai/.mcp.json must declare the same server as .mcp.json.');
 const oauth = openaiServer?.extensions?.['com.openai']?.auth;
 if (oauth?.type !== 'oauth'
   || oauth.authorizationUrl !== 'https://clerk.inovent.ai/oauth/authorize'
@@ -73,19 +76,26 @@ for (const entry of [server, openaiServer]) {
   }
 }
 if (claude.icon && !(await exists(path.join(plugin, claude.icon)))) fail(`Missing asset ${claude.icon}.`);
-// The Claude directory accepts no image or font except the icon, and refuses the icon too if any
-// text other than plugin.json's `icon` field names an image file.
+// The Claude directory accepts no image or font except the icon, and refuses text that names an image,
+// a settings or agent file, a Claude Code option, a variable or a package manager, or gives install steps.
 const mediaFile = /\.(?:png|jpe?g|gif|webp|svg|ico|bmp|avif|woff2?|ttf|otf|eot)\b/i;
+const refusedText = [mediaFile, /allowed-?tools/i, /\.mcp\.json|plugin\.json|settings\.json|(?:CLAUDE|AGENTS|SKILL)\.md/i,
+  /\.codex|\.agents|\.env\b/i, /\$\{|\$[A-Z_]{2,}/, /\b(?:npm|npx|pnpm|yarn|pip|uvx|brew|curl|wget)\b/i, /plugin (?:marketplace add|install )/i];
 for (const entry of await readdir(plugin, { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue;
   const file = path.join(entry.parentPath, entry.name), rel = path.relative(plugin, file);
+  if (/(?:^|[\\/])(?:\.codex-plugin|agents)$/.test(rel)) fail(`${rel}: OpenAI-only files belong in openai/.`);
+  if (!entry.isFile()) continue;
   if (mediaFile.test(entry.name)) {
     if (rel !== path.normalize(claude.icon ?? '')) fail(`${rel}: the Claude directory accepts no image or font except the icon.`);
     continue;
   }
+  // The icon path and the listing's link fields are the only places plugin.json may name a file.
   const text = rel === path.join('.claude-plugin', 'plugin.json')
-    ? JSON.stringify({ ...claude, icon: undefined }) : await readFile(file, 'utf8');
-  if (mediaFile.test(text)) fail(`${rel} names an image or font file; scripts/build-openai-zip.mjs adds the icon paths OpenAI needs.`);
+    ? JSON.stringify({ ...claude, icon: undefined, documentationUrl: undefined }) : await readFile(file, 'utf8');
+  for (const pattern of refusedText) {
+    const hit = text.match(pattern);
+    if (hit) fail(`${rel}: the Claude directory refuses the text "${hit[0]}".`);
+  }
 }
 // The Claude directory scanner reads image bytes as text and refuses files whose compressed
 // data happens to spell a download-and-run command. Re-export (for example at another
@@ -102,7 +112,7 @@ for (const url of [claude.privacyPolicyUrl, claude.termsOfServiceUrl, codex.inte
 
 const skillDir = path.join(plugin, 'skills');
 const skills = (await readdir(skillDir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort();
-if (skills.length !== source.skills.length) fail('Skill count differs from SOURCE.json; run scripts/sync-skills.mjs.');
+if (skills.length !== source.skills.length) fail('Skill count differs from skills-source.json; run scripts/sync-skills.mjs.');
 for (const name of skills) {
   const dir = path.join(skillDir, name);
   const md = await readFile(path.join(dir, 'SKILL.md'));
@@ -112,7 +122,7 @@ for (const name of skills) {
   if (field('name') !== name || meta.name !== name) fail(`${name}: name mismatch between folder, SKILL.md and skill.json.`);
   if (field('description') !== meta.description) fail(`${name}: description mismatch between SKILL.md and skill.json.`);
   if (meta.version !== claude.version) fail(`${name}: skill version ${meta.version} differs from plugin version ${claude.version}.`);
-  if (!(await exists(path.join(dir, 'agents/openai.yaml')))) fail(`${name}: missing agents/openai.yaml (run scripts/sync-skills.mjs).`);
+  if (!(await exists(path.join(root, 'openai/skills', name, 'agents/openai.yaml')))) fail(`${name}: missing openai/skills/${name}/agents/openai.yaml (run scripts/sync-skills.mjs).`);
   const recorded = source.skills.find((s) => s.name === name);
   const hash = createHash('sha256').update(md).digest('hex');
   if (!recorded || recorded.files['SKILL.md'] !== hash) fail(`${name}: SKILL.md differs from the synced source; edit skills in inovent-ai-seo/.agents/skills and re-sync.`);

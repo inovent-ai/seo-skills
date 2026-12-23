@@ -7,7 +7,7 @@ Claude has separate plugin and connector listings. OpenAI Platform accepts the p
 | 1 | Claude plugin | https://claude.ai/directory/manage → Submit new → Plugin | `plugins/inovent-ai-seo-cloud` (this repo) | Ready: `claude plugin validate --strict` and `--profile directory` pass |
 | 2 | Claude connector (remote MCP) | https://claude.ai/directory/manage → Submit new → MCP connector | `https://seocloud.inovent.ai/api/mcp` | **Blocked** on the OAuth client (below); tool annotations are fixed but must be deployed |
 | 3 | Codex plugin | OpenAI Platform → Plugins | ZIP from `node scripts/build-openai-zip.mjs` | Test the bundled OAuth connection in the dashboard before submitting |
-| 4 | ChatGPT app (MCP connector) | OpenAI Platform → Plugins → MCP setup | Bundled server in `submission/openai.mcp.json` | Dashboard setup and OAuth smoke test required |
+| 4 | ChatGPT app (MCP connector) | OpenAI Platform → Plugins → MCP setup | Bundled server in `openai/.mcp.json` | Dashboard setup and OAuth smoke test required |
 
 Pair the Claude listings once both are available. The plugin package declares its remote server in `.mcp.json`.
 
@@ -76,10 +76,10 @@ Escalations: mcp-review@anthropic.com. Client-credential changes: directory@anth
 
 ## 3. Codex plugin
 
-- Manifest: `plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json` (includes the `interface` block for the directory card: display name, descriptions, developer, category, capabilities, website/privacy/terms URLs, default prompts, brand color; the ZIP script adds the icon and logo).
+- Manifest: `openai/.codex-plugin/plugin.json` (includes the `interface` block for the directory card: display name, descriptions, developer, category, capabilities, website/privacy/terms URLs, default prompts, brand color, icon and logo).
 - Marketplace for self-distribution: `.agents/plugins/marketplace.json`.
-- Per-skill Codex metadata: `skills/*/agents/openai.yaml` (generated, declares the MCP dependency).
-- The Codex manifest points to the bundled `.mcp.json`. In this repo that file holds only the server URL, because the Claude directory refuses OpenAI's `extensions` field. The OpenAI OAuth settings are in `submission/openai.mcp.json`, which `node scripts/build-openai-zip.mjs` puts in the ZIP as `.mcp.json`. The same script adds the icon paths to the Codex manifest and skills, because the Claude directory refuses the icon if other text points to it. The OAuth settings declare the production Clerk authorization and token endpoints, the registered ChatGPT client ID, and the three default read scopes. For manual desktop connections and opt-in write access, use [SEO Cloud MCP settings](https://seocloud.inovent.ai/settings/mcp).
+- Per-skill Codex metadata: `openai/skills/*/agents/openai.yaml` (generated, declares the MCP dependency).
+- The Claude directory refuses OpenAI's files and sign-in fields inside the plugin folder, so they are in `openai/`. `node scripts/build-openai-zip.mjs` copies that folder over the plugin folder to make the ZIP. The OAuth settings in `openai/.mcp.json` declare the production Clerk authorization and token endpoints, the registered ChatGPT client ID, and the three default read scopes. For manual desktop connections and opt-in write access, use [SEO Cloud MCP settings](https://seocloud.inovent.ai/settings/mcp).
 - Screenshots: `interface.screenshots` is empty. Add 2–3 PNGs and list them before submission. Keep screenshots outside the plugin folder (for example, upload them in the OpenAI portal) unless Codex requires them in the manifest; the Claude directory flags images the Claude plugin doesn't use.
 
 ## 4. ChatGPT app
