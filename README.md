@@ -87,6 +87,7 @@ The canonical skills live in `inovent-ai/inovent-ai-seo` under `.agents/skills` 
 ```bash
 node scripts/sync-skills.mjs ../inovent-ai-seo   # copy skills, regenerate agents/openai.yaml and SOURCE.json
 node scripts/validate.mjs                        # consistency + checksum checks
+node scripts/build-openai-zip.mjs               # ZIP to upload to OpenAI Platform (adds its OAuth settings)
 claude plugin validate --strict plugins/inovent-ai-seo-cloud
 ```
 

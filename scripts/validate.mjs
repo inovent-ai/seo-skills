@@ -16,6 +16,7 @@ const exists = (file) => access(file).then(() => true, () => false);
 const claude = await json('plugins/inovent-ai-seo-cloud/.claude-plugin/plugin.json');
 const codex = await json('plugins/inovent-ai-seo-cloud/.codex-plugin/plugin.json');
 const mcp = await json('plugins/inovent-ai-seo-cloud/.mcp.json');
+const openaiMcp = await json('submission/openai.mcp.json');
 const claudeMarket = await json('.claude-plugin/marketplace.json');
 const codexMarket = await json('.agents/plugins/marketplace.json');
 const source = await json('plugins/inovent-ai-seo-cloud/SOURCE.json');
@@ -36,7 +37,21 @@ const server = mcp.mcpServers?.['inovent-ai-seo-cloud'];
 if (codex.mcpServers !== './.mcp.json' || server?.type !== 'http' || server.url !== 'https://seocloud.inovent.ai/api/mcp') {
   fail('Codex must reference the shared .mcp.json with the production HTTP server.');
 }
-const oauth = server?.extensions?.['com.openai']?.auth;
+// The Claude directory refuses fields outside its allowed lists from organizations that aren't Verified.
+const only = (label, value, allowed) => {
+  for (const key of Object.keys(value ?? {})) if (!allowed.includes(key)) fail(`${label}: the Claude directory refuses the field "${key}".`);
+};
+only('plugin.json', claude, ['$schema', 'name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords',
+  'metadata', 'icon', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl', 'categories', 'tags', 'contributors', '_comment', '$comment']);
+only('.mcp.json', mcp, ['mcpServers', '$schema', 'description', '_comment', '//']);
+for (const [name, entry] of Object.entries(mcp.mcpServers ?? {})) {
+  only(`.mcp.json ${name}`, entry, ['type', 'url', 'headers', 'timeout', 'alwaysLoad', 'oauth', 'name', 'title', 'displayName', 'description']);
+  only(`.mcp.json ${name}.oauth`, entry.oauth, ['clientId', 'callbackPort', 'authServerMetadataUrl', 'scopes']);
+}
+// OpenAI's sign-in settings live outside the plugin folder; scripts/build-openai-zip.mjs adds them to the OpenAI ZIP.
+const openaiServer = openaiMcp.mcpServers?.['inovent-ai-seo-cloud'];
+if (openaiServer?.type !== server?.type || openaiServer?.url !== server?.url) fail('submission/openai.mcp.json must declare the same server as .mcp.json.');
+const oauth = openaiServer?.extensions?.['com.openai']?.auth;
 if (oauth?.type !== 'oauth'
   || oauth.authorizationUrl !== 'https://clerk.inovent.ai/oauth/authorize'
   || oauth.tokenUrl !== 'https://clerk.inovent.ai/oauth/token') {
@@ -52,8 +67,10 @@ if (JSON.stringify([...(oauth?.defaultScopes ?? [])].sort()) !== JSON.stringify(
   || (oauth?.baseScopes ?? []).some((scope) => !readScopes.includes(scope))) {
   fail('The bundled OAuth connection must request only the three read scopes.');
 }
-if (Object.keys(server?.headers ?? {}).length || /"(?:client_?secret|bearer_?token|api_?key)"\s*:/i.test(JSON.stringify(server ?? {}))) {
-  fail('Keep OAuth secrets and fixed credentials out of the MCP manifest.');
+for (const entry of [server, openaiServer]) {
+  if (Object.keys(entry?.headers ?? {}).length || /"(?:client_?secret|bearer_?token|api_?key)"\s*:/i.test(JSON.stringify(entry ?? {}))) {
+    fail('Keep OAuth secrets and fixed credentials out of the MCP manifests.');
+  }
 }
 for (const rel of [claude.icon, codex.interface?.composerIcon, codex.interface?.logo]) {
   if (rel && !(await exists(path.join(plugin, rel)))) fail(`Missing asset ${rel}.`);
